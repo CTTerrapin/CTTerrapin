@@ -1,4 +1,4 @@
-# Chris Tavolieri · Mathematics papers
+# C. T. Terrapin
 
 Preprints, research notes and computational work in algebraic combinatorics, representation theory and number theory. Select any title to open the PDF.
 
