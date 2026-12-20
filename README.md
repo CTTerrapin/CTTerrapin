@@ -7,7 +7,7 @@ Preprints, research notes and computational work in algebraic combinatorics, rep
 - [A classification of e-positive spiders with shortest leg two](papers/spiders/Spider_Classification_v3.pdf) · [Lean proofs and data](supplements/Spider_Classification_v3.zip)
 - [The minimal common recurrence for stretched Kostka–Foulkes coefficients](papers/kostka-foulkes/Kostka_ALCO.pdf) · [Computations](supplements/Kostka_checks.zip)
 - [A chamber-dependent correction to the Lariviere–Yee recurrence for signature characters of Verma modules](papers/signatures/Chamber_Sign_Review.pdf)
-- [Factorial separation from perfect powers in Lean 4](papers/factorials/Factorial_Separation_v2.pdf) · [Lean project](https://github.com/TheMathTurtle/factorial-separation)
+- [Factorial separation from perfect powers in Lean 4](papers/factorials/Factorial_Separation_v2.pdf) · [Lean project](https://github.com/CTTerrapin/factorial-separation)
 - [Long runs of Legendre symbols of n! + 1 near a prime](papers/legendre-symbols/Factorial_Runs.pdf) · [Computations](supplements/Computations.zip)
 
 ## Reading guide
@@ -53,7 +53,7 @@ The papers and notes below are working research. Several use substantial AI assi
 - **[Recovering a table from one row](papers/signatures/Signature_Recovery.pdf)** · 6 pages  
   Selected entries modulo three identify a table in this setting.
 
-[Version 1 project and verification material](https://github.com/TheMathTurtle/singular-verma-signatures)
+[Version 1 project and verification material](https://github.com/CTTerrapin/singular-verma-signatures)
 
 ### Bruhat matchings and weak order
 
@@ -77,7 +77,7 @@ The papers and notes below are working research. Several use substantial AI assi
 - **[Factorial separation, verification and extensions](papers/factorials/Separation_Supplement.pdf)** · 4 pages  
   An alternative argument and conditional extensions.
 
-[Formal proof and attribution](https://github.com/TheMathTurtle/factorial-separation)
+[Formal proof and attribution](https://github.com/CTTerrapin/factorial-separation)
 
 ### Legendre symbols and runs of nonresidues
 
@@ -105,7 +105,7 @@ These copies show how the arguments developed. Later versions may change the ass
 
 - [Classification of e-positive spiders, early draft](papers/spiders/Spider_Classification.pdf) · 17 pages
 - [Classification of e-positive spiders, version 2](papers/spiders/Spider_Classification_v2.pdf) · 21 pages
-- [The minimal common recurrence, earlier 14-page manuscript](papers/kostka-foulkes/Tavolieri_Kostka_Recurrences.pdf) · 14 pages
+- [The minimal common recurrence, earlier 14-page manuscript](papers/kostka-foulkes/Terrapin_Kostka_Recurrences.pdf) · 14 pages
 - [A recurrence for graded Kostka stretches, initial proof](papers/kostka-foulkes/Kostka_Recurrences.pdf) · 6 pages
 - [A recurrence for graded Kostka stretches, revised proof](papers/kostka-foulkes/Kostka_Recurrences_v2.pdf) · 8 pages
 - [Monotonicity along a Kostka–Foulkes ray, short proof](papers/kostka-foulkes/Kostka_Monotonicity.pdf) · 2 pages
@@ -118,6 +118,6 @@ These copies show how the arguments developed. Later versions may change the ass
 
 ## Versions and attribution
 
-When citing a paper, use the authors and version printed in that PDF. A link to a specific GitHub commit identifies the exact copy. The [SHA-256 checksums](SHA256SUMS) cover all PDFs, the supplements and this guide.
+Current reading copies use the author’s pseudonym C. T. Terrapin; only identifying text and links were changed. Original dated verification packages and commit history are retained for reproducibility. When citing a paper, use the authors and version printed in that PDF. A link to a specific GitHub commit identifies the exact copy. The [SHA-256 checksums](SHA256SUMS) cover all PDFs, the supplements and this guide.
 
 The expanded chamber-sign paper and the Legendre-symbol manuscript omit contact or affiliation details in these reading copies. Their mathematical text and disclosures are unchanged.
