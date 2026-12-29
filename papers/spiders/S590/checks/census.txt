@@ -1,0 +1,6 @@
+Total and remaining after each stage: 43751753 13662555 37371 395 3
+S(8,5,3): 31 positive, 30 zero, 61 total (at most two sizes).
+S(14,9,5): 75 positive, 68 zero, 143 total (at most two sizes).
+S(590,576,3): 30212 positive, 7258 zero, 37470 total (at most two sizes).
+S(8,5,3): 160 positive, 137 zero, 297 total (all partitions).
+S(14,9,5): 2124 positive, 2441 zero, 4565 total (all partitions).

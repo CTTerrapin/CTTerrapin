@@ -1,0 +1,119 @@
+\subsection{A parity calculation for lengths at least 293}
+
+Here $r=0$.  Let $L=\#M$ and $z=m_2$.  For a fixed $293\le L\le585$
+we need only $\max(0,3L-1170)\le z\le L$, with $z=L$ allowed only
+when $2L=1170$. Write $m=L-z$, $T=1170-2z$ and $B=T-3m$.  There are
+$m$ remaining labels of sizes at least three and total weight $T$.
+Put $a=A(M)$ and
+\[
+ a_0=1+\frac{z+m^2/(T-m)}{L}\le a,
+\]
+taking the fraction $m^2/(T-m)$ as zero for $m=0$.  This is the
+Cauchy--Schwarz inequality applied to the $m$ remaining sizes minus one.
+The positive terms divided by $H(M)a$ equal
+\[
+ 1+\frac{2z}{L-1}\left(1-\frac{2}{La}\right)
+ +\frac{3m_3}{2(L-1)}\left(1-\frac{3}{2La}\right).
+\]
+
+We can use the mark $2$ on every two and $4/3$ on every other label
+when bounding the negative terms, provided we reduce the coefficient
+of $m_3$ in this last display by $(1+z/(L-1))/(3L)$.  Indeed, for a
+prefix $U$ of length $l$ and its complement $V$, set $u=A(U)$,
+$v=A(V)$ and $\lambda=l/L$.  Its normalized score is
+\[
+ F(u,v)=\frac{uv}{\lambda u+(1-\lambda)v}.
+\]
+On $1\le u,v\le2$ both partial derivatives lie in $[0,1]$.  For
+instance $\partial_u F\le(1-\lambda)/(1-\lambda/2)^2\le1$.
+Increasing the marks for sizes above four only increases $F$.
+Decreasing the mark for three from $3/2$ to $4/3$ incurs a loss of at
+most $(m_3(U)/l+m_3(V)/(L-l))/6$ per hit.
+
+For a prefix of weight $s$ the expected contribution of $m_3(U)/l$
+times the hit indicator equals the probability of a hit at $s$ with
+last prefix label a three.  Deleting that three gives $m_3/L$ times
+the probability of a hit at $s-3$ in a permutation with one designated
+three removed.  For the analogous suffix term delete the first suffix
+label and retain the target $s$.  On summing over any three consecutive
+targets, either family of shortened permutations has expected hit count
+at most $1+z/(L-1)$.  Indeed a double hit requires a two immediately
+after the first target, and deleting this two identifies its insertion
+place uniquely.  This proves the claimed allowance.
+
+By reversal we may sum the new scores over both windows $577$--$579$
+and $591$--$593$ and double the positive bound.  It now suffices to bound
+the expected sum strictly below $C+D m_3$, where
+\[
+ C=2+\frac{4z}{L-1}\left(1-\frac2{La_0}\right),\qquad
+ D=\frac3{L-1}\left(1-\frac3{2La_0}\right)
+    -\frac{2(1+z/(L-1))}{3L}>0.
+\]
+Condition on the order of the $m$ remaining labels.  For its prefix
+of length $j$ and weight $s$, the expected contribution from randomly
+interleaving the twos is
+\[
+ R(j,s)=\sum_{\substack{0\le i\le z,\ 0<i+j<L\\
+    2i+s\in\{577,578,579,591,592,593\}}}
+ \frac{\binom zi\binom mj}{\binom L{i+j}}
+ F\!\left(1+\frac{i+j/3}{i+j},
+          1+\frac{z-i+(m-j)/3}{L-i-j}\right).
+\]
+Here $\lambda=(i+j)/L$ in $F$.  The binomial ratio is the probability
+that the first $i+j$ positions contain exactly $i$ twos.
+
+A prefix containing $o$ odd and $e$ even remaining labels has
+$j=o+e$ and $s=3j+e+2t$ for an integer $t\ge0$.  Necessarily
+$e+2t\le B$.  Define $P(o,e,t)$ to bound, uniformly over every such
+label set, the expected sum of $R$ up to and including that prefix
+under a random permutation of the set.  Begin with $P(0,0,0)=R(0,0)$.
+For positive $j$, add $R(j,s)$ to the greatest possible expected
+preceding bound after deleting the last label.  An odd deletion has
+probability $o/j$ and uses $P(o-1,e,x)$.  An even deletion has
+probability $e/j$ and uses $P(o,e-1,x)$.  In either case $0\le x\le t$.
+Since the deleted label is uniform and the excess units sum to $t$,
+the unconditional mean of $t-x$ is $t/j$.  Maximizing over all deletion
+laws satisfying these constraints gives an upper bound even when the
+maximizing law cannot be realized by a set of labels.
+
+For clarity, form a polygonal upper concave hull of each predecessor
+array over $0\le x\le t$.  For a prescribed conditional mean $x$ its
+height is the largest possible conditional expectation.  Start both
+hulls at $x=t$ and move toward zero, spending a total of $t$ units of
+distance weighted by $o$ and $e$, respectively.  Since the gain per unit
+distance on each hull is nonincreasing, taking available segments in
+decreasing order of gain is optimal by exchange, with a fractional final
+segment allowed.  The resulting heights weighted by $o,e$ and divided
+by $j$ give the desired maximum.  A zero-weight hull is omitted.
+The harmless extra entries at length zero and $t>0$ cannot contribute
+because a deletion from length one has mean $x=0$.
+
+At $j=m$ test all entries with $s=T$ against
+$C+D\max(0,o-t)$.  This is sufficient since an odd label larger than
+three consumes at least one excess unit.  The initial rows
+$3j+B+2z<577$ have zero scores and can be omitted.
+
+\paragraph{Arithmetic.}
+The program \texttt{length.cpp} uses binary64 round-to-nearest for
+$R,C,D$ only.  Pascal's recurrence contributes at most 585 rounding
+factors $1\pm2^{-53}$ per binomial by induction on rows.  All
+nonzero intermediate binomials and their reciprocal products are
+normal, with binomial products bounded by $2^{585}$ and nonzero ratios
+at least $2^{-585}$.  The at most four summands of $R$ are nonnegative,
+each at most two. Allowing 2500 rounding factors or their reciprocals
+gives absolute error below $10^{-9}$. For $C,D$ the positive components
+before each subtraction have magnitude at most ten, and fewer than 100
+elementary operations precede the final rounding, giving the same
+absolute allowance.  The code adds $10^{-9}$ to $R$, subtracts
+$10^{-8}$ from $C$ and $10^{-9}$ from $D$, then rounds in the
+respective safe directions on the grid $2^{-34}\mathbb Z$.
+The allowances exceed the errors including the last adjustment.
+
+Hull tests and interpolation use integer arithmetic, rounding each
+interpolated upper value upward.  Here $j\le390$, $t\le292$ and
+each stored score is bounded by $9\cdot391\cdot 2^{34}$ in grid units,
+including rounding.  Products for interpolation are nonnegative and
+their combined multiplier is at most $390\cdot292$.  Thus even the
+largest numerator including the upward rounding increment fits in a
+signed 64-bit integer.  Cross products of differences satisfy the same
+bound.

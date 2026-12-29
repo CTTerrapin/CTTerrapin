@@ -1,0 +1,292 @@
+\section{From elementary coefficients to random cuts}
+
+Let $P_s=X_{\mathrm{Path}_s}$ for a path on $s$ vertices, with $P_0=1$.
+The path generating function of Stanley \cite[Proposition 5.3]{stan}
+and the spider decomposition of Zheng \cite[Lemma 4.4]{zheng} give
+\begin{align}
+ P_s&=e_s+\sum_{d=2}^s(d-1)e_dP_{s-d}\quad(s\ge1),\label{eq:path}\\
+ X_{S(a,b,c)}&=P_n+\sum_{i=1}^c
+   (P_iP_{n-i}-P_{b+i}P_{n-b-i}),\qquad n=a+b+c+1.\label{eq:spider}
+\end{align}
+For the rest of the certificate take $(a,b,c)=(590,576,3)$ and $n=1170$.
+Write a partition of $n$ as $(1^r,M)$ where $M$ has $L$ parts, all
+at least two, with multiplicities $m_d$. Define
+\[
+ H(M)=L!\prod_{d\ge2}\frac{(d-1)^{m_d}}{m_d!},\qquad
+ A(M)=\frac1L\sum_{d\in M}\frac{d}{d-1}\quad(L>0).
+\]
+The mark of a part $d$ is $d/(d-1)$. All sums over multisets count
+multiplicities. By \eqref{eq:path}, the coefficient of $e_{(1^r,M)}$
+in the path of the corresponding order is $H(M)A(M)$ when $r=0$
+and $L>0$, $H(M)$ when $r=1$, and zero when $r\ge2$. Indeed the path
+series is $(1+\sum_{j\ge1} e_j t^j)/(1-\sum_{j\ge2}(j-1)e_j t^j)$.
+The constant in the numerator gives $H(M)$, and choosing a numerator part
+$d\ge2$ adds $H(M)m_d/(L(d-1))$ in the absence of ones.
+
+Label the $L$ parts and order them uniformly. For a submultiset $U$
+of size $j$ and complement $V$,
+\[
+ \frac{H(U)H(V)}{H(M)}
+ =\frac{\prod_d\binom{m_d}{m_d(U)}}{\binom Lj}
+ =\Pr(\text{the first $j$ labels have multiset }U).
+\]
+Thus the product terms in \eqref{eq:spider} are expectations over
+prefixes. Each side without a singleton contributes its mean mark
+when nonempty. Empty paths have factor one. In the three subtractions
+the two sides are always nonempty even after removing the ones when
+$r\le2$. We call a prefix of a specified weight a hit. The weight is
+the sum of its parts.
+
+\subsection{At least two singletons}
+
+When $r\ge3$ all terms vanish since the identity has at most two
+path factors per term. For $r=2$, using $P_1=e_1$, $P_2=2e_2$ and
+$P_3=3e_3+e_1e_2$, the coefficient divided by $H(M)$ is
+\[
+ 1+\frac{m_2}{L}-\mathbb E\#\{\text{prefixes weighing }576,577,578\}.
+\]
+A double hit requires a prefix of weight 576 followed by a two.
+Deleting that labelled two leaves a unique possible reinsertion point.
+The probability is at most $m_2(L-1)!/L!=m_2/L$. This proves nonnegativity.
+
+\subsection{No singletons}
+
+For $r=0$ and $L=1$ only $P_n$ contributes. Otherwise put $a_*=A(M)$.
+Writing $z=m_2$ and $y=m_3$, the positive terms in \eqref{eq:spider},
+divided by $H(M)a_*$, equal
+\begin{equation}
+ B=1+\frac{2z}{L-1}\left(1-\frac2{La_*}\right)
+ +\frac{3y}{2(L-1)}\left(1-\frac{3}{2La_*}\right).\label{eq:budget}
+\end{equation}
+For example the cut at two contributes
+$2z A(M\setminus\{2\})/(L a_*)$ when $z>0$.
+At a hit of length $j$, let $u,v$ be the two mean marks. Its cost is
+\[
+ F_j(u,v)=\frac{uv}{(j/L)u+(1-j/L)v}.
+\]
+The normalized subtraction is the expected sum of these costs at
+weights $577,578,579$. Reversing the order exchanges the prefix and
+suffix and preserves the cost. We therefore compare the total expected
+cost for the six targets
+\[
+ \mathcal W=\{577,578,579,591,592,593\}
+\]
+with $2B$. Each of the two windows allows at most two hits, and
+$F_j$ is at most two and is increasing in both variables.
+
+\section{A certificate for a family of partitions}
+
+The computation groups partitions by a fixed set of labelled parts,
+leaving $m$ labels of total weight $T$ unspecified. Most often their
+sizes are at least $d$. More generally they lie in
+$d+\delta\mathbb Z_{\ge0}$, so their total excess in units of $\delta$
+is $E=(T-dm)/\delta$. Impossible choices are discarded.
+
+\paragraph{Interleaving.}
+Fix the order of the $m$ unspecified labels. If their first $h$ weights
+sum to $s$, define a row value $R_h(s)$ as follows. For each choice
+of a submultiset of the fixed labels of size $i$, weight $w$ and
+multiplicity $f$ (the number of labelled choices), put $j=i+h$.
+For $0<j<L$ and $w+s$ in the target set add
+\begin{equation}
+ f\,\binom mh\binom Lj^{-1}\,c_j.\label{eq:row}
+\end{equation}
+The binomial factor follows by uniformly interleaving the two orders
+and uniformly ordering the fixed labels. Here $c_j$ bounds the cost
+at this cut. For no ones, use $F_j$ with unknown marks increased to
+$d/(d-1)$ for $d\ge4$. The known reciprocal sums on the two sides
+give their exact mark contributions. The adjustment for $d=3$ is
+given below. With one singleton we use unit costs on a different
+target set. Only the sums along the random unknown order remain
+to be bounded.
+
+\paragraph{Uniform deletion.}
+Suppose the first $h$ unknown labels have total excess $t$.
+Conditional on their set, their last label is uniform. The excess
+$x$ of the first $h-1$ lies in $[0,t]$ with mean $(h-1)t/h$.
+For a table $D_{h-1}(x)$ bounding the preceding expected score,
+let $\widehat D_{h-1,t}$ denote the least concave majorant of the
+points $(x,D_{h-1}(x))$ for integers $0\le x\le t$. Then
+\begin{equation}
+ D_h(t)=R_h(dh+\delta t)+
+ \widehat D_{h-1,t}\left(\frac{h-1}{h}t\right)\label{eq:hull}
+\end{equation}
+is an upper bound, starting with $D_0(0)=R_0(0)$.
+Indeed, conditional on the removed label the preceding order is
+uniform. Taking expectations and applying Jensen's inequality proves
+the recursion by induction. For $h=1$ the preceding value is always
+$D_0(0)$. The upper hull is computed from left to right, removing the
+middle of the last three points while their consecutive slopes are
+nondecreasing and interpolating between consecutive retained points.
+An initial range in which no prefix can reach a target has value zero.
+
+\paragraph{Reversal.}
+For the symmetric targets the complete row values satisfy
+$R_h(s)=R_{m-h}(T-s)$ by complementation. In a half calculation,
+multiply the row in \eqref{eq:hull} by $1,1/2,0$ according as
+$2h<m$, $2h=m$, $2h>m$. Put $b'=\lceil m/2\rceil$.
+Condition on the sets of the first $b'$ labels and the remaining
+$m-b'$ labels. Read the second group in reverse. Each group has
+uniform internal order, and the two truncated sums together give
+the full score. It suffices to maximize
+\[
+ D_{b'}(t)+D_{m-b'}(E-t)
+\]
+over feasible $t$, allowing any $0\le t\le E$ when both groups
+are nonempty. When $m=0$ the sole row is counted in two halves.
+When $m=1$ the first group takes all excess. This argument applies to
+the exact symmetric rows before numerical upper bounds are taken.
+
+\paragraph{Branching.}
+Starting with $d=2$ and increment one, the possible multiplicities
+$k$ of $d$ in the remaining labels satisfy
+\[
+ \max(0,(d+1)m-T)\le k\le m,
+ \qquad k=m\ \Longrightarrow\ T=dm.
+\]
+Indeed the other $m-k$ labels have size at least $d+1$. Fix the $k$
+copies and continue with $(d+1,m-k,T-dk)$. A known group of $k$ equal
+labels contributes $\binom ki$ ways to choose $i$ of them. The
+programs keep groups distinct if necessary, even if their sizes
+coincide. This preserves the number of labelled choices. A node
+is closed only by a sufficient bound or by exhaustion of its
+children. A failed test at a leaf is reported.
+
+\section{The verification by cases}
+\input{singleton}
+\input{long}
+\input{short}
+
+\subsection{Closing the remaining cases}
+
+The program \texttt{branch.cpp} handles the residual pairs and the
+short partitions having a three. It uses \eqref{eq:row} and
+\eqref{eq:hull}. At a node with $z$ twos and $y$ known threes let
+$W$ be the sum of $1/(d'-1)$ on all fixed labels of sizes $d'$.
+Use \eqref{eq:budget} with
+\[
+ a_0=1+\frac{W+m^2/(T-m)}{L}
+\]
+in place of $a_*$, again with the zero convention for $m=0$.
+For $d=3$ there can be additional unknown threes. Give all unknown
+labels mark $4/3$ and omit the positive terms for those threes.
+This is valid by the same deletion estimate as for long partitions.
+For completeness, each hidden three costs at most $2/(3L)$ in the
+single window, since at most two shortened hits are possible in
+each of the two deletion arguments. Its available positive term
+is $3(1-3/(2La_*))/(2(L-1))\ge 1/L$ for $L\ge3$. Any partition of
+weight 1170 with $L=2$ and a three has no hits, or one may use the
+same inequality with $a_*\ge 5/4$. Consequently a successful test
+with $y$ known threes and lower bound three also covers every larger
+multiplicity. The use of $a_0$ for the retained positive terms remains
+valid because it bounds the actual mean from below.
+
+For some nodes with $d=5$ the program also uses the full parity
+recursion, writing odd parts as $5+2u$ and even parts as $6+2u$.
+The index $e$ then contributes one unit above the minimum for each
+even part. The row weight is $5j+e+2t$ and the deletion rule is
+unchanged.
+
+\paragraph{Distinguishing a label.}
+The following shortcuts reduce the number of children. Let $p$ be
+two, five or seven. If any remaining label is a nonmultiple of $p$,
+its value $x$ lies between $d$ and $T-(m-1)d$. Fix one such label,
+test the other $m-1$ with the original minimum, and do this for all
+possible $x$. No conditional probability of choosing $x$ is required.
+In the all-multiples case, for $p=2$ use the next even minimum
+and step two. For $p=5$ the simple shortcut is used only if all
+fixed labels are multiples of five, in which case no target is
+divisible by five. For $p=7$ it requires $7\nmid T$.
+
+At $d=2p$ for $p=5,7$, the recursive variant tests the all-multiple
+tail with step $p$ whenever $p\mid T$. It then sets aside the candidate
+values $x$ for which the single-label test succeeds. Any uncovered
+completion can have nonmultiples only among the remaining candidates.
+For each possible largest such value, fix one copy and recurse with
+candidates up to and including that value. Repetitions remain possible.
+A depth cutoff returns failure to the ordinary enumeration. It cannot
+certify a node.
+
+\paragraph{Arithmetic of the branch check.}
+The score grid is $2^{-34}\mathbb Z$. After computing a row in
+binary64 the program takes the next higher grid value. The doubled
+threshold is decreased by $10^{-7}$ before rounding down. Here are
+bounds accounting for the preceding floating-point operations.
+Use round-to-nearest with $u=2^{-53}$, no reassociation and no
+contraction. All binomial products in a probability count labelled
+subsets of a set of at most 390 elements. Nonzero values and their
+reciprocals are normal. The Pascal factors for the successive groups
+have total row index at most $L$. Including the denominator and
+multiplications, fewer than 2000 factors $1\pm u$ or their reciprocals
+suffice for the binomial expression. The sums of reciprocal marks
+in the program are at most 390. Each involves fewer than 400
+additions and divisions of individual contributions. Even allowing
+400 of each operation gives absolute error below $4\cdot10^{-11}$
+per sum, by bounding each rounding by $400u$. The two subtractions
+forming the suffix sum thus give absolute error below
+$1.3\cdot10^{-10}$. The mean factors are at least one and the
+threshold has no small denominator. These bounds give relative
+error below $10^{-9}$ for each nonzero row value, including at most
+$10^6$ positive summands, and absolute error below $10^{-9}$ for the
+threshold. The row summation alone contributes a relative factor
+at most $(1-u)^{-10^6}$.
+
+A profile of $i$ among $f$ fixed labels with $w$ choices may be omitted
+when the computed $w/\binom fi$ is less than $10^{-28}$. Its true
+probability in the relative order of those labels is below
+$2\cdot10^{-28}$. Any hit lost from a descendant requires this very
+event in that relative order. There are at most $10^{12}$ omissions
+per invocation at a given length, enforced in the program, so a union
+bound with cost at most eight loses less than $2\cdot10^{-15}$.
+Profiles outside $[577-T,593]$ cannot reach a target.
+
+To see that the rounding margin suffices, even an arbitrary increasing
+sequence of residual prefix weights with steps at least two gives
+at most four hits after interleaving. Thus the sum of the exact
+nonnegative row values along any feasible trajectory is at most eight.
+Removing terms cannot increase this sum. The relative row bound
+therefore costs at most $8\cdot10^{-9}$ on the true expectation.
+The remaining operations are integer upper bounds. In particular the
+two half calculations apply to the exact rows, so exact equality of
+oppositely rounded rows is unnecessary.
+For overflow, even bounding each individual row by nine, a half table
+has at most 196 rows and the interpolation weights sum to at most
+$195\cdot1170$. The full parity table has at most 235 rows and weight
+sum at most $234\cdot585$. Each product of these respective bounds
+with $9\cdot 2^{34}$, including rounding increments, fits in a signed
+64-bit integer. Hull cross products use smaller multipliers.
+
+\section{Coverage and conclusion}
+\label{sec:coverage}
+The four checks have separate roles. A residual pair specifies a
+length and a number of twos. It records a request for a tighter
+bound and carries no assertion about the sign.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Domain & Input groups & Closed & Residual\\\midrule
+One singleton, grouped by length &584&584&0\\
+No ones, $293\le L\le585$ &71,298&71,292&6\\
+No ones or threes, $2\le L\le292$ &42,777&38,211&4,566\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The singleton computation visits 1,195,919 nodes and performs
+1,254,953 tests. The long calculation visits 53,953,231,494 states.
+Its residuals have $z=0$ and $293\le L\le298$. The short calculation
+uses 74,530 grid tests. The last program processes all six long
+residuals and, for each $2\le L\le292$, all cases with at least one
+three. With no threes it checks $z=0$ and every $1\le z\le z_{\max}(L)$,
+where $z_{\max}$ is the largest residual count of twos at that length,
+taken as zero for an empty list. This includes every short residual.
+The 873 final invocations make 5,810,659 tests in total, with zero
+unresolved leaves.
+The records in \texttt{checks/} and the driver \texttt{verify.py}
+specify the finite computations. In particular the two residual lists
+are regenerated from the bounds and compared with the recorded lists.
+
+All partitions are covered, including $L=1$ and the elementary cases
+with at least two ones. Hence every coefficient of $X_{S(590,576,3)}$
+in the elementary basis is nonnegative. Since $590\ge576\ge3$ and
+this triple is distinct from both listed triples, the example
+disproves Conjecture~5.1 of Wang and Wang \cite{ww}.\hfill$\square$

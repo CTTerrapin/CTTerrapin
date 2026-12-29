@@ -1,6 +1,11 @@
 # C. T. Terrapin
 
-Preprints, research notes and computational work in algebraic combinatorics, representation theory and number theory. Select any title to open the PDF.
+Preprints, research notes and computational work in algebraic combinatorics, representation theory and number theory. The links below lead to papers and their supporting files.
+
+**Latest result**
+
+[An e-positive spider on 1,170 vertices](papers/spiders/S590/) · [Reproducible checks](papers/spiders/S590/checks/)  
+A computer-assisted counterexample to Wang and Wang’s Conjecture 5.1. Preprint material for independent review.
 
 **Selected manuscripts**
 

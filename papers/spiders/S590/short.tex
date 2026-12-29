@@ -1,0 +1,81 @@
+\subsection{A second parity calculation for lengths through 292}
+
+Suppose $r=m_3=0$ and $2\le L\le292$.  Put $z=m_2$, $m=L-z$,
+$T=1170-2z$ and $E=T-4m$.  The remaining labels have size at least
+four.  With $a_0$ and $R(j,s)$ as in the calculation for long
+partitions, the doubled threshold and the prefix score are
+\[
+ C=2+\frac{4z}{L-1}\left(1-\frac{2}{La_0}\right),\qquad
+ g_j(k)=R(j,4j+k).
+\]
+Indeed the mark $4/3$ bounds every remaining mark from above.  For
+the empty and full remaining prefixes set $g_0(k)=0$ if $k\ne0$ and
+$g_m(k)=0$ if $k\ne E$. Complementation gives
+$g_j(k)=g_{m-j}(E-k)$. If $m=1$ we use the two endpoint scores directly.
+
+There are some $q$ odd remaining labels of sizes $5+2u$ and $m-q$
+even labels of sizes $4+2u$.  Here $q$ is even, $0\le q\le\min(m,E)$
+and the nonnegative integers $u$ sum to $B=(E-q)/2$.
+Apply the parity recurrence for long partitions, now with prefix
+weight $4j+o+2t$ for $j=o+e$ labels, $o$ odd and $e$ even, whose
+$u$-values sum to $t$.  Replace the reward $g_j(o+2t)$ by half
+that reward for $2j=m$ and by zero for $2j>m$.  Denote the resulting
+upper bound through this prefix by $P(o,e,t)$.  The same deletion
+argument applies, since the expected removed $u$-value is $t/j$.
+
+Cut after $b=\lceil m/2\rceil$ labels and read the second half
+backwards.  The two truncated sums count the complete score exactly
+once by complementation. Conditional on their label sets, both orders
+are uniform. The number of odd labels in the first half has a
+hypergeometric distribution. Thus the complete score has expectation
+at most
+\[
+ \sum_o\frac{\binom qo\binom{m-q}{b-o}}{\binom mb}
+ \max_{0\le t\le B}
+ \bigl(P(o,b-o,t)+P(q-o,m-b-q+o,B-t)\bigr),
+\]
+where only feasible counts $o$ occur.
+
+\paragraph{Upper sets.}
+For $q$ not covered by this estimate, condition on the two internal
+orders of the odd and even labels. The chance of visiting a prefix
+with $i$ odd and $j$ even labels is
+$p_{ij}=\binom qi\binom{m-q}j/\binom m{i+j}$. Its $u$-sum $t_{ij}$
+is nondecreasing in each index. Define
+$G_{ij}(t)=p_{ij}g_{i+j}(i+2t)$ and set $G_{ij}(-1)=0$.  Then
+\[
+ \sum_{ij}G_{ij}(t_{ij})
+ \le\sum_{t=0}^{B}\max_{U\text{ an upper set}}
+ \sum_{(i,j)\in U}\bigl(G_{ij}(t)-G_{ij}(t-1)\bigr).
+\]
+In fact, before maximizing, the choice $U=\{(i,j):t_{ij}\ge t\}$
+at each level gives equality by telescoping. Each upper set in the
+product order selects a suffix of each row, with starting columns
+nonincreasing down the rows. Writing $d_{ij}$ for the differences at
+one level, the optimal value through row $i$ subject to its start
+being at least $j$ is
+\[
+ f_i(j)=\max_{k\ge j}\left(f_{i-1}(k)+\sum_{\ell\ge k}d_{i\ell}\right).
+\]
+Use $f_{-1}=0$ and allow empty suffixes. The answer is $f_q(0)$.
+The differences vanish outside $577-2z\le5i+4j+2t\le595$.
+This interval moves left along successive rows. To its right
+$f_i$ equals $f_{i-1}$ and to its left $f_i$ is constant.
+
+\paragraph{Arithmetic.}
+The checker \texttt{parity\_bound.cpp} uses the scale $S=2^{30}$.
+It rounds $SC$ down by exact integer division.  Each score $g_j(k)$,
+each summand of the hypergeometric average and each grid entry
+$G_{ij}(t)$ is inflated by $1+2^{-37}$ before rounding up in units of
+$1/S$.  As in the long calculation, Pascal's recurrence and the
+two binomials and reciprocal in each expression require at most
+$3\cdot293$ rounding factors or their reciprocals. The remaining
+rational factors in each score are formed with exact integers below
+$2^{53}$, with at most four summands. Including the final inflation
+product, the lower factor $(1-2^{-53})^{1000}(1+2^{-37})$ exceeds one.
+The grid differences use the same rounded entries at every occurrence,
+preserving telescoping. Each rounded score is below $9S$ in grid
+units.  The half-table depth is at most 147, so entries are below
+$2^{41}$.  Hull products use multipliers below 600 and the grid has
+fewer than 22,000 cells per level.  With upward rounding of interpolation,
+all integer operations fit signed 64-bit arithmetic.

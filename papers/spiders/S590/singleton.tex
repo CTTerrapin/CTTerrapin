@@ -1,0 +1,86 @@
+\subsection{One singleton}
+
+Suppose $r=1$, so $M$ has weight $1169$. Put $p_j=m_j/L$,
+$f(j)=j/(j-1)$ and
+\[
+ D=\sum_{j\ge4}\frac{p_j}{j-1},\qquad
+ A_2=A(M\setminus\{2\})\quad\text{if }p_2>0.
+\]
+Set $A_2=1$ when $p_2=0$. Let $Q$ be the probability that a
+uniform permutation of the labelled parts of $M$ has a prefix of
+weight $577$ or $578$. We claim that
+\[
+ \frac{[e_{(1,M)}]X_{S(590,576,3)}}{H(M)}
+ \ \ge\ 1-Q-D+p_2(A_2-1).
+\]
+Indeed, the positive terms of the path identity, divided by $H(M)$,
+sum to
+\[
+ 1+A(M)+2p_2+\tfrac32p_3+p_2 A_2 .
+\]
+The last term comes from choosing $e_1e_2$ in $P_3$.
+
+Let $Z_-$ and $Z_+$ count prefix weights in $[576,578]$ and
+$[577,579]$, respectively. If $X$ and $Y$ are the first and last
+parts, the terms to be subtracted in the same units sum to
+\[
+ \mathbb E\bigl[f(Y)Z_-+f(X)Z_+\bigr].
+\]
+The two intervals correspond to putting the singleton on the prefix
+side or on the other side. Conditional on the cut, the first and last
+parts give the respective means on those two sides.
+
+Write $J_\pm=\min(1,Z_\pm)$. To have $J_-+J_+=2$ the permutation
+must hit the common interval or hit both endpoints $576$ and $579$.
+The latter event requires an intervening part $3$ and has probability
+at most $p_3$. To see this, distinguish the intervening label and
+delete it. For each of the $m_3$ possible labels, each permutation
+of the remaining labels permits at most one reinsertion immediately
+after a prefix of weight $576$, out of $L$ possible positions.
+Since $\mathbb E f(X)=\mathbb E f(Y)=A(M)$, we obtain
+\[
+ \mathbb E\bigl[f(Y)J_-+f(X)J_+\bigr]
+ \le 1+Q+p_3+2(A(M)-1).
+\]
+A double hit within one interval requires an intervening $2$.
+Deleting its label leaves a prefix of weight $576$ for the first
+interval or $577$ for the second. These two possibilities are
+disjoint since all remaining parts are at least $2$. The same
+reinsertion count bounds the combined double-hit probability by
+$p_2$. The extra weighted contribution is therefore at most $2p_2$,
+as $f\le2$. Subtraction and the identity
+$A(M)=1+p_2+p_3/2+D$ give the claim.
+
+The program counts hits in $\{577,578,591,592\}$. Their expected number equals
+$2Q$ by reversal and the minimum part size. It suffices to bound
+it above by $2(1-D+p_2(A_2-1))$. If the unknown parts are at least
+$d$ and have total weight $T$, their contribution to $LD$ is at
+most $m/\max(3,d-1)$. Their contribution to $L(A(M)-1)$ is at
+least $m^2/(T-m)$ by Cauchy--Schwarz, interpreted as zero for
+$m=0$. Once the twos are fixed and $p_2>0$, we use
+$A_2-1=(L(A(M)-1)-1)/(L-1)$. Before that point the last term of
+the threshold may be dropped. As a shortcut, if the known parts
+are all fives and $d=10$, some remaining part is not divisible
+by five, since $5\nmid1169$. Testing every possible value of
+one such distinguished part covers the whole branch.
+
+\paragraph{Integer bounds for the singleton calculation.}
+The verifier \texttt{single.cpp} uses $S=2^{30}$. It bounds each
+binomial coefficient and its reciprocal separately from above in
+the form $a2^e/S$ with $S\le a<2S$. Starting from one, it applies
+the successive factors $(n-j+1)/j$ or their reciprocals, moving
+powers of two into the exponent and rounding the mantissa upward.
+Products of bounds are normalized and rounded in the same direction.
+Profile probabilities are then rounded upward to multiples of
+$1/S$, as are the central half weight and the interpolated values
+in the recurrence. The threshold uses upward bounds for $LD$
+and downward bounds for $L(A(M)-1)$, with the final divisions
+rounded to decrease the threshold.
+
+The mantissa products are below $2^{62}$. The program checks
+that there are at most $10^7$ profiles per list and at most
+$8S$ units per summand, so a row entry is at most $8S\cdot10^7$.
+It checks the accumulated values after each positive prefix length
+against $2^{40}$. In the interpolation the nonnegative integer
+weights sum to at most $1169\cdot292$, keeping the numerator below
+$2^{59}$. Thus signed 64-bit arithmetic suffices.
