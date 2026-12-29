@@ -1,0 +1,211 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[left=1.02in,right=1.02in,top=1.0in,bottom=1.03in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{172D3D}
+\definecolor{teal}{HTML}{00635E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={An e-positive spider on 1,170 vertices},pdfsubject={A counterexample to a conjecture of Wang and Wang},pdfauthor={C. T. Terrapin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\small\sffamily\color{ink}C. T. Terrapin}
+\fancyhead[R]{\small\sffamily\color{teal}An $e$-positive spider on 1,170 vertices}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 1 \quad / \quad 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\theoremtext}[2]{\par\medskip\noindent\textbf{Theorem #1.}\enspace\emph{#2}\par\medskip}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}ALGEBRAIC COMBINATORICS \quad / \quad PREPRINT \quad / \quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont An $e$-positive spider on 1,170 vertices\par}
+\noindent{\sffamily\color{teal}\large A counterexample to a conjecture of Wang and Wang\par}
+\vspace{8pt}
+\noindent{\large C. T. Terrapin}\par
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+We prove by a computer-assisted argument that the spider $S(590,576,3)$ is
+$e$-positive. This disproves Conjecture~5.1 of D.~G.~L. Wang and M.~M.~Y. Wang.
+A separate finite sieve shows that the example is the unique
+counterexample of minimum order. The main step expresses the subtractions
+in a path decomposition as the expected cost of cuts in a uniform
+permutation of labelled parts. Uniform deletion fixes a conditional mean,
+allowing a concave upper bound to cover many partitions at once. A second
+bound uses monotone sets in a grid of odd and even prefix counts.
+
+\section{The conjecture}
+For a graph $G$, Stanley's chromatic symmetric function \cite{stan} is
+\[
+ X_G=\sum_{\kappa}\prod_{v\in V(G)}x_{\kappa(v)},
+\]
+where $\kappa$ ranges over proper colourings by positive integers.
+A graph is $e$-positive if $[e_\lambda]X_G\ge0$ for every partition
+$\lambda$ of its order, with $e_\lambda=\prod_i e_{\lambda_i}$.
+
+The spider $S(a,b,c)$ consists of paths of $a\ge b\ge c$ edges joined
+at one endpoint. Wang and Wang \cite[Conjecture 5.1]{ww} proposed that for
+$c\ge3$ only $S(8,5,3)$ and $S(14,9,5)$ are $e$-positive.
+
+\theoremtext{1}{The spider $S(590,576,3)$ is $e$-positive.}
+\theoremtext{2}{Among triples $a\ge b\ge c\ge3$ with $a+b+c+1\le1170$,
+the $e$-positive triples are exactly $(8,5,3)$, $(14,9,5)$ and $(590,576,3)$.}
+
+Theorem~1 also gives a counterexample with $c=3$ to the proposed list
+in Tom \cite[Conjecture 2.16]{tom}. Schur positivity of this spider
+follows already from its two even legs \cite{schur}. Our conclusion
+concerns the stronger elementary-basis condition. The calculation
+does not determine whether infinitely many such spiders exist.
+
+\paragraph{Why a grouped proof is needed.}
+The ordinary partition generating function $\prod_{i\ge1}(1-t^i)^{-1}$
+gives $p(1170)\simeq1.55\times10^{34}$ elementary indices. Even
+restricting to at most one part equal to one leaves
+$p(1170)-p(1168)>10^{33}$. We bound the worst possible subtraction
+for a family with only a few specified multiplicities. When this
+bound is too large, we reveal more information about the remaining
+parts. Section~\ref{sec:coverage} accounts for every family in the
+final calculation.
+
+\medskip\noindent\textbf{Verification.} The proof and code are available in the
+\href{https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590}{versioned computational record}.
+The finite checks use integer bounds and controlled rounding. Independent review is invited.
+\newpage
+\input{proof}
+
+\section{A small positive margin}
+
+A simple test illustrates why the surviving spider warrants a full
+certificate. Put $G_b=S(b+14,b,3)$ for $4\mid b$ and take $M_b$
+with six fives and $(2b-12)/4$ fours. The same partition pattern
+gives different signs at three nearby parameters. Direct path
+recursion gives the following exact ratios.
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$b$& Order & $[e_{M_b}]X_{G_b}/[e_{M_b}]P_{2b+18}$\\\midrule
+512&1,042&$-29119121/12637311109376$\\
+516&1,050&$112229567/79442099143680$\\
+576&1,170&$3496903513/76772903407200$\\\bottomrule
+\end{tabular*}
+\end{center}
+The last ratio is about $0.00004555$. It is a useful check on the
+sign and indexing of the subtractions. Its positivity alone would
+leave all other partitions to be considered.
+
+\newpage
+\section{Minimum order}
+\label{sec:sieve}
+To prove Theorem~2 we use a different, one-sided calculation. An
+individual negative coefficient eliminates a triple. It is unnecessary
+for a test to detect every graph that fails $e$-positivity.
+
+For $h,k\ge2$ distinct and $x+y>0$, let $p(x,y)$ be the coefficient
+of $e_h^xe_k^y$ in $P_{hx+ky}$. From \eqref{eq:path},
+\begin{align*}
+p(x,y)&=(h-1)^{x-1}(k-1)^{y-1}\,Q(x,y),\\
+Q(x,y)&=h(k-1)\binom{x+y-1}{y}
+              +k(h-1)\binom{x+y-1}{x}.
+\end{align*}
+The convention is that out-of-range binomials are zero. The formula
+holds when one multiplicity vanishes as well. At $hx+ky=n$, let
+\[
+ V(t)=\sum_{\substack{0\le i\le x,\ 0\le j\le y\\1\le hi+kj\le t}}
+           p(i,j)p(x-i,y-j).
+\]
+Then the spider coefficient is $p(x,y)+V(c)+V(b)-V(b+c)$ by
+\eqref{eq:spider}. For uniform parts $h\mid n$, each proper cut
+at a multiple of $h$ contributes $h^2(h-1)^{n/h-2}$. The interval
+$(b,b+c]$ contains one more such multiple than $(0,c]$ precisely
+when $(b\bmod h)+(c\bmod h)\ge h$. That extra term exceeds the
+positive path coefficient $h(h-1)^{n/h-1}$.
+
+For each $10\le n\le1170$ take $3\le c\le\lfloor(n-1)/3\rfloor$
+and $c\le b\le\lfloor(n-1-c)/2\rfloor$. This fixes $a=n-1-b-c$.
+The following counts are cumulative. In mixed tests we require
+positive integral $x=(n-ky)/h$.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Tests completed & Triples left\\\midrule
+Initial domain &43,751,753\\
+Uniform $h\ge2$ &13,662,555\\
+$2\le h\le n/2$, $y=1$, $k\in\{n\bmod h,h+n\bmod h\}$, $k\ge2$, $k\ne h$ &37,371\\
+$2\le h\le12$, $h<k\le h+12$, $2\le y\le16$&395\\
+$2\le h\le24$, $h<k\le h+24$, all $y\ge2$&3\\\bottomrule
+\end{tabular*}
+\end{center}
+The survivors are the three stated triples. For $y=1$ the program
+divides by $(h-1)^{x-2}$ and sums each proper pure-$h$ submultiset
+and its complement at their respective weights. Each scaled product
+is less than $2n^3$, with at most $n$ terms, within signed 64-bit
+range. The other mixed tests divide by
+$(h-1)^{x-2}(k-1)^{y-2}$ and use arbitrary-precision integers.
+A second implementation gives identical survivor counts.
+Complete expansion gives 160 positive and 137 zero coefficients
+at order 17, and 2,124 positive and 2,441 zero at order 29.
+Theorem~1 handles the remaining graph. This proves Theorem~2.
+\hfill$\square$
+
+\paragraph{An additional check.}
+Using \eqref{eq:path} directly on monomials in one or two elementary
+generators, including $e_1$, gives 30,212 positive and 7,258 zero
+coefficients for the large survivor. These 37,470 indices are a
+small portion of the full problem. Theorem~1 rests on the bounds
+of Sections~2--5, which impose no limit on the number of distinct
+part sizes.
+
+\newpage
+\section{Reproducibility}
+Use Python 3.10 or later, GCC with C++17, and GMP with its C++ headers.
+In the \texttt{checks} directory run
+\begin{quote}\small
+\begin{verbatim}
+python3 verify.py 4
+python3 example.py
+python3 audit_single.py
+python3 audit_parity.py
+\end{verbatim}
+\end{quote}
+The first command compiles the programs, runs the main verification
+and compares the calculated lists and logs to the distributed records.
+The argument specifies concurrency. Use IEEE binary64 with round-to-nearest,
+no fast-math, contraction disabled and assertions enabled. The other
+commands evaluate the displayed example and compare component bounds
+against small exact expansions. As an optional second census, install
+NumPy and run \texttt{python3 check\_again.py}. The tests of smaller
+graphs supplement the bounds used at order 1,170.
+
+\paragraph{Reading the records.}
+The check for one singleton reports every length in
+\texttt{single.log}. For no singletons the lists \texttt{long.txt}
+and \texttt{short.txt} record pairs of length and number of twos for
+which the initial check needs refinement. The driver derives the
+input ranges in \texttt{branches.txt} from the new lists. Each row
+records the length, two inclusive multiplicity ranges, test count,
+number of profiles built, number of row positions, successful shortcuts
+and count of unresolved leaves. That last column must vanish.
+The census counts and the two small expansions appear in
+\texttt{census.txt}.
+
+\paragraph{Research disclosure.}
+C. T. Terrapin directed the project and chose the target spider.
+ChatGPT developed the mathematical arguments, generated and ran
+the verification code, and drafted the manuscript. The proof is
+computer-assisted and has not been formalized in a proof assistant.
+This preprint has not undergone independent peer review.
+
+\begin{thebibliography}{5}\small
+\bibitem{stan} R. P. Stanley. \emph{A symmetric function generalization of the chromatic polynomial of a graph.} Adv. Math. \textbf{111} (1995), 166--194. \href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}. Path series, Proposition 5.3.
+\bibitem{tom} F. Tom. \emph{On $e$-positivity of trees and connected partitions.}
+S\'em. Lothar. Combin. \textbf{93B} (2025), Art.~118, 12 pp.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2025/118.pdf}{Proceedings of FPSAC 2025}.
+\bibitem{zheng} K. Zheng. \emph{On the $e$-positivity of trees and spiders.} J. Combin. Theory Ser. A \textbf{189} (2022), 105608. \href{https://arxiv.org/abs/2008.05038v4}{arXiv:2008.05038v4}, Lemma 4.4.
+\bibitem{ww} D. G. L. Wang and M. M. Y. Wang. \emph{The $e$-positivity and Schur positivity of some spiders and broom trees.} Discrete Appl. Math. \textbf{325} (2023), 226--240. \href{https://doi.org/10.1016/j.dam.2022.10.012}{doi:10.1016/j.dam.2022.10.012}. Conjecture 5.1 in the published version.
+\bibitem{schur} D. G. L. Wang and W. Z. Y. Wang. \emph{Schur positivity of three-legged spiders.} Preprint (2026). \href{https://arxiv.org/abs/2610.03464}{arXiv:2610.03464}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

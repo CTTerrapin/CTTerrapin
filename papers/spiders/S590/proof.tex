@@ -159,8 +159,7 @@ children. A failed test at a leaf is reported.
 
 \subsection{Closing the remaining cases}
 
-The program \texttt{branch.cpp} handles the residual pairs and the
-short partitions having a three. It uses \eqref{eq:row} and
+The program \texttt{branch.cpp} checks the residual pairs and short partitions with threes. It uses \eqref{eq:row} and
 \eqref{eq:hull}. At a node with $z$ twos and $y$ known threes let
 $W$ be the sum of $1/(d'-1)$ on all fixed labels of sizes $d'$.
 Use \eqref{eq:budget} with
@@ -181,14 +180,12 @@ with $y$ known threes and lower bound three also covers every larger
 multiplicity. The use of $a_0$ for the retained positive terms remains
 valid because it bounds the actual mean from below.
 
-For some nodes with $d=5$ the program also uses the full parity
-recursion, writing odd parts as $5+2u$ and even parts as $6+2u$.
-The index $e$ then contributes one unit above the minimum for each
-even part. The row weight is $5j+e+2t$ and the deletion rule is
-unchanged.
+For $d=5$ the full parity recursion may be used with odd parts $5+2u$
+and even parts $6+2u$. The row weight is $5j+e+2t$ and the deletion
+rule is unchanged.
 
 \paragraph{Distinguishing a label.}
-The following shortcuts reduce the number of children. Let $p$ be
+Let $p$ be
 two, five or seven. If any remaining label is a nonmultiple of $p$,
 its value $x$ lies between $d$ and $T-(m-1)d$. Fix one such label,
 test the other $m-1$ with the original minimum, and do this for all

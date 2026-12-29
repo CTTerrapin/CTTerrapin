@@ -4,7 +4,7 @@ Preprints, research notes and computational work in algebraic combinatorics, rep
 
 **Latest result**
 
-[An e-positive spider on 1,170 vertices](papers/spiders/S590/) · [Reproducible checks](papers/spiders/S590/checks/)  
+[An e-positive spider on 1,170 vertices](papers/spiders/S590/Spider_1170.pdf) · [Proof and code](papers/spiders/S590/)  
 A computer-assisted counterexample to Wang and Wang’s Conjecture 5.1. Preprint material for independent review.
 
 **Selected manuscripts**

@@ -1,6 +1,10 @@
 # An e-positive spider on 1,170 vertices
 
-**C. T. Terrapin · 29 December 2026 · Computer-assisted proof for review**
+**C. T. Terrapin · 29 December 2026 · Preprint, version 1**
+
+[Read the paper (PDF)](Spider_1170.pdf) · [LaTeX source](Spider_1170.tex) · [Verification code](checks/) · [Initial certificate](https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590)
+
+Compile the paper by running `pdflatex Spider_1170.tex` twice from this directory.
 
 The spider $S(590,576,3)$ is $e$-positive. Its leg lengths are measured in edges. Its shortest leg has length three, so it is a counterexample to Conjecture 5.1 in [Wang and Wang, Discrete Applied Mathematics 325 (2023)](https://doi.org/10.1016/j.dam.2022.10.012). The published conjecture lists only $S(8,5,3)$ and $S(14,9,5)$ in this range.
 
