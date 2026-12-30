@@ -6,9 +6,15 @@ import NewSpider.AllLongs
 import NewSpider.AllShorts
 
 /-!
-# An e-positive spider on 1,170 vertices
+# A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture
 
-C. T. Terrapin. The main statements use proper colourings of the actual
+C. T. Terrapin
+
+This file formalizes the classification and unique minimum established by
+D. G. L. Wang, W. Z. Y. Wang and K. Zhang in Theorem 1.2 and Corollary 1.3
+of [Elementary positivity of three-legged spiders and the conjectures of Tom and Wang–Wang](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf).
+
+The main statements use proper colourings of the actual
 spider graph and natural coefficients on partitions. The same expansion
 works over every finite alphabet. No C++ calculation is an input.
 -/

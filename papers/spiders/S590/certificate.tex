@@ -4,7 +4,7 @@
 \usepackage[pdfauthor={C. T. Terrapin},pdftitle={Coefficient certificate for S(590,576,3)}]{hyperref}
 \title{Coefficient certificate for $S(590,576,3)$}
 \author{C. T. Terrapin}
-\date{29 December 2026}
+\date{30 December 2026}
 \begin{document}
 \maketitle
 \noindent\textbf{Claim.} For the three paths of lengths $590,576,3$ edges
@@ -12,13 +12,21 @@ joined at one endpoint, the chromatic symmetric function is $e$-positive.
 Here $X_G$ is the sum over proper colourings of the product of the
 vertex variables indexed by colour, and $e$-positivity means
 nonnegativity of all coefficients in the elementary basis.
-This is a computer-assisted argument for independent review.
+This numerical supplement to the Lean~4 formalization verifies a result
+of D.~G.~L. Wang, W.~Z.~Y. Wang and K.~Zhang \cite[Theorem~1.2]{wwz}.
+For labelled cuts, complementary weights and uniform deletion see also
+\cite[Lemma~2.2, Section~9 and Lemma~10.1]{wwz}.
 ChatGPT developed the arguments and software, ran the checks and
 drafted this report under the author's direction.
 \input{proof}
-\begin{thebibliography}{3}
+\begin{thebibliography}{4}
 \bibitem{stan} R. P. Stanley. \emph{A symmetric function generalization of the chromatic polynomial of a graph.} Adv. Math. \textbf{111} (1995), 166--194. \href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}. Path series, Proposition 5.3.
 \bibitem{zheng} K. Zheng. \emph{On the $e$-positivity of trees and spiders.} J. Combin. Theory Ser. A \textbf{189} (2022), 105608. \href{https://arxiv.org/abs/2008.05038v4}{arXiv:2008.05038v4}, Lemma 4.4.
 \bibitem{ww} D. G. L. Wang and M. M. Y. Wang. \emph{The $e$-positivity and Schur positivity of some spiders and broom trees.} Discrete Appl. Math. \textbf{325} (2023), 226--240. \href{https://doi.org/10.1016/j.dam.2022.10.012}{doi:10.1016/j.dam.2022.10.012}. Conjecture 5.1 in the published version.
+\bibitem{wwz} D. G. L. Wang, W. Z. Y. Wang and K. Zhang.
+\emph{Elementary positivity of three-legged spiders and the conjectures of Tom and Wang--Wang.}
+\href{https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf}{Manuscript}, GitHub commit
+\href{https://github.com/watsonzywang7/three-legged-spiders/commit/435c5d44750097a8cac2bebb8726e315a4df488b}{\texttt{435c5d4}}, 16 December 2026.
+Theorem~1.2 and Corollary~1.3, p.~2.
 \end{thebibliography}
 \end{document}

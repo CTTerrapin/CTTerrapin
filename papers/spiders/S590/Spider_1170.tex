@@ -4,11 +4,11 @@
 \usepackage[left=1.02in,right=1.02in,top=1.0in,bottom=1.03in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
 \definecolor{ink}{HTML}{172D3D}
 \definecolor{teal}{HTML}{00635E}
-\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={An e-positive spider on 1,170 vertices},pdfsubject={A counterexample to a conjecture of Wang and Wang},pdfauthor={C. T. Terrapin}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture},pdfsubject={Lean 4 verification of the classification of e-positive spiders with shortest leg at least three through order 1,170},pdfauthor={C. T. Terrapin}]{hyperref}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
 \fancyhead[L]{\small\sffamily\color{ink}C. T. Terrapin}
-\fancyhead[R]{\small\sffamily\color{teal}An $e$-positive spider on 1,170 vertices}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 2 \quad / \quad 29 December 2026}
+\fancyhead[R]{\small\sffamily\color{teal}A Lean 4 formalization of the 1,170-vertex spider}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 3 \quad / \quad 30 December 2026}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \setlength{\parindent}{1.3em}
 \setlength{\parskip}{2.5pt}
@@ -19,66 +19,244 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \newcommand{\theoremtext}[2]{\par\medskip\noindent\textbf{Theorem #1.}\enspace\emph{#2}\par\medskip}
+\newcommand{\wwzlink}[1]{\href{https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf}{#1}}
+\newcommand{\module}[2]{\href{https://github.com/CTTerrapin/CTTerrapin/blob/main/papers/spiders/S590/lean/#1}{\texttt{#2}}}
+\newcommand{\leandir}{\href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590/lean}{Lean project}}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\bfseries\color{teal}ALGEBRAIC COMBINATORICS \quad / \quad PREPRINT V2 \quad / \quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont An $e$-positive spider on 1,170 vertices\par}
-\noindent{\sffamily\color{teal}\large A counterexample to a conjecture of Wang and Wang\par}
-\vspace{8pt}
+\noindent{\small\sffamily\bfseries\color{teal}FORMALIZED MATHEMATICS \quad / \quad PREPRINT V3 \quad / \quad 30 DECEMBER 2026}\par
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+A Lean 4 Formalization of the Smallest\\
+Counterexample to Wang and Wang's\\
+$e$-Positivity Conjecture\par}
+\vspace{6pt}
 \noindent{\large C. T. Terrapin}\par
-\vspace{8pt}
+\vspace{9pt}
 \noindent\textbf{Abstract.}
-We prove by a computer-assisted argument that the spider $S(590,576,3)$ is
-$e$-positive. This disproves Conjecture~5.1 of D.~G.~L. Wang and M.~M.~Y. Wang.
-A separate finite sieve shows that the example is the unique
-counterexample of minimum order. The main step expresses the subtractions
-in a path decomposition as the expected cost of cuts in a uniform
-permutation of labelled parts. Uniform deletion fixes a conditional mean,
-allowing a concave upper bound to cover many partitions at once. A second
-bound uses monotone sets in a grid of odd and even prefix counts.
+David G. L. Wang, Watson Z. Y. Wang and K. Zhang established that
+$S(590,576,3)$ is the unique smallest counterexample to a conjecture
+of David G. L. Wang and Monica M. Y. Wang. We verify this result in
+Lean~4. Starting from proper vertex colourings, the proof constructs
+a single nonnegative elementary expansion valid for every finite
+palette. It reduces positivity to three families of finite inequalities
+and proves a separate exclusion theorem for all eligible triples through
+order $1{,}170$. We describe the exact arithmetic, the checks on the
+finite ranges and the role of Lean's native compiler.
 
-\section{The conjecture}
-For a graph $G$, Stanley's chromatic symmetric function \cite{stan} is
-\[
- X_G=\sum_{\kappa}\prod_{v\in V(G)}x_{\kappa(v)},
-\]
-where $\kappa$ ranges over proper colourings by positive integers.
-A graph is $e$-positive if $[e_\lambda]X_G\ge0$ for every partition
-$\lambda$ of its order, with $e_\lambda=\prod_i e_{\lambda_i}$.
-
-The spider $S(a,b,c)$ consists of paths of $a\ge b\ge c$ edges joined
-at one endpoint. Wang and Wang \cite[Conjecture 5.1]{ww} proposed that for
-$c\ge3$ only $S(8,5,3)$ and $S(14,9,5)$ are $e$-positive.
+\section{Results formalized}
+The spider $S(a,b,c)$ consists of three paths of $a\ge b\ge c$ edges
+joined at one endpoint. Its order is $a+b+c+1$. In the range $c\ge3$,
+Wang and Wang \cite[Conjecture~5.1]{ww} proposed that only $S(8,5,3)$
+and $S(14,9,5)$ are $e$-positive.
 
 \theoremtext{1}{The spider $S(590,576,3)$ is $e$-positive.}
 \theoremtext{2}{Among triples $a\ge b\ge c\ge3$ with $a+b+c+1\le1170$,
 the $e$-positive triples are exactly $(8,5,3)$, $(14,9,5)$ and $(590,576,3)$.}
 
-Theorem~1 also gives a counterexample with $c=3$ to the proposed list
-in Tom \cite[Conjecture 2.16]{tom}. Schur positivity of this spider
-follows already from its two even legs \cite{schur}. Our conclusion
-concerns the stronger elementary-basis condition. The calculation
-does not determine whether infinitely many such spiders exist.
+\noindent\textbf{Prior work and contribution.}
+The \wwzlink{earlier manuscript} of Wang, Wang and Zhang
+\cite[Theorem~1.2 and Corollary~1.3]{wwz} gives this classification
+and the unique minimum. Its GitHub commit of 16~December 2026 predates
+versions 1 and 2 of this preprint. The contribution here is a Lean~4
+verification of these mathematical conclusions. The proof checks its
+own finite inequalities and takes no result from the earlier authors'
+programs as a premise.
 
-\paragraph{Why a grouped proof is needed.}
-The ordinary partition generating function $\prod_{i\ge1}(1-t^i)^{-1}$
-gives $p(1170)\simeq1.55\times10^{34}$ elementary indices. Even
-restricting to at most one part equal to one leaves
-$p(1170)-p(1168)>10^{33}$. We bound the worst possible subtraction
-for a family with only a few specified multiplicities. When this
-bound is too large, we reveal more information about the remaining
-parts. Section~\ref{sec:coverage} accounts for every family in the
-final calculation.
+The restriction $c\ge3$ matters. Tom's list \cite[Conjecture~2.16]{tom}
+also allows $c=2$, where the smallest counterexample has order~217
+\cite[Corollary~1.3]{wwz}. For $S(590,576,3)$ the two even legs already
+give Schur positivity \cite[Theorem~1.1]{schur}. Theorem~1 concerns the
+stronger elementary expansion.
 
-\medskip\noindent\textbf{Verification.} Both theorems have been checked in
-\href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590/lean}{Lean 4}.
-The \href{https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590}{original computational certificate}
-uses a separate implementation. See Section~\ref{sec:replay} for the trust assumptions and instructions.
+\medskip\noindent{\small\sffamily\bfseries
+\module{Spider1170.lean}{Spider1170.lean}\quad / \quad
+\leandir\quad / \quad
+\hyperref[sec:replay]{Replay and trust assumptions}}
 \newpage
+\section{From proper colourings to finite checks}
+\label{sec:positivity}
+For a graph $G$ on $n$ vertices and a palette of $m$ colours, let
+\[
+ X_G^{(m)}=\sum_{\kappa\ \mathrm{proper}}
+       \prod_{v\in V(G)}x_{\kappa(v)}.
+\]
+Here $\kappa$ maps the vertices to the palette and gives adjacent
+vertices different colours. Write $e_d$ for the elementary symmetric
+polynomial of degree $d$ and $e_\lambda=\prod_i e_{\lambda_i}$.
+For a spider,
+\module{Spider217/Polynomial.lean}{Spider.EPositive} requires
+\[
+  \exists\, A:\{\lambda\vdash n\}\longrightarrow\mathbb N,\qquad
+  \forall m\in\mathbb N,\qquad
+  X_G^{(m)}=\sum_{\lambda\vdash n}A(\lambda)e_\lambda(x_1,\ldots,x_m).
+\]
+The order of the quantifiers matters. The same coefficients work for
+every palette. Each monomial uses finitely many colours, so the identity
+gives the elementary expansion of Stanley's chromatic symmetric function
+\cite{stan} coefficient by coefficient.
+
+\subsection{Why the cut test suffices}
+A partition of $1{,}170$ can contain repeated parts. Giving each occurrence
+a distinct label multiplies its coefficient by $\prod_i m_i!$, where $m_i$
+is the multiplicity of $i$. This positive factor preserves its sign.
+In \module{Groups/LabelDefs.lean}{G45.D}, the scaling lets a product of
+two path polynomials count choices of labelled parts for its two factors.
+
+Write $D$ for the scaled coefficient in the path of order $1{,}170$
+and $C_s$ for the corresponding coefficient in the product of paths
+of orders $s$ and $1{,}170-s$. The spider identity gives the balance
+\[
+  D+C_1+C_2+C_3-C_{577}-C_{578}-C_{579}.
+\]
+The lemma \module{NewSpider/Bridge.lean}{NewSpider.from\_cuts} proves
+that nonnegativity of this balance for all partitions implies
+\texttt{Spider.EPositive 590 576 3}. The proof first checks the support
+of the polynomial in formal elementary generators, then evaluates the
+generators in each palette. Appendix~\ref{app:cuts} derives the cut formula.
+
+\subsection{Three conditions for positivity}
+Write a partition as $(1^r,M)$, with $L$ parts in $M$, each at least two.
+The cases $r\ge2$ and $(r,L)=(0,1)$ have direct proofs. For all remaining
+cases \module{NewSpider/Reduction.lean}{NewSpider.reduction} requires
+three Boolean equalities. A block takes a starting length and a count.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Ones & Range of $L$ & Expression checked & Proof & Batches\\\midrule
+1 & $1$--$584$ & \texttt{OneSearch.block 1 584} & \module{NewSpider/AllSingleton.lean}{allSingleton} & 64\\
+0 & $2$--$292$ & \texttt{shortBlock 2 291} & \module{NewSpider/AllShorts.lean}{allShorts} & 267\\
+0 & $293$--$585$ & \texttt{longBlock 293 293} & \module{NewSpider/AllLongs.lean}{allLongs} & 198\\\bottomrule
+\end{tabular*}
+\end{center}
+Lean joins adjacent intervals and proves the three equalities. With
+these proofs in scope, the final step of Theorem~1 reads
+\begin{quote}\small\ttfamily
+theorem positive : Spider.EPositive 590 576 3 :=\\
+\hspace*{1em}reduction OneSearch.allSingleton Scores.allShorts Scores.allLongs
+\end{quote}
+\newpage
+\section{Why the minimum follows}
+\label{sec:minproof}
+Theorem~1 controls all partitions for one graph. For the exclusion
+direction of Theorem~2, one negative coefficient per graph suffices.
+The Lean proof separates the choice of a promising partition from the
+proof that its coefficient is negative.
+
+\subsection{Coverage of the domain}
+For an order $n$ between $10$ and $1{,}170$, choose $b,c$ and set
+$a=n-1-b-c$. Then $a\ge b\ge c\ge3$ is equivalent to
+\[
+ 3\le c,\qquad c\le b,\qquad 2b+c<n.
+\]
+The lemma \module{MinProof/Coverage.lean}{MinProof.domain\_iff}
+proves that these inequalities characterize the pairs generated by
+the enumerator. A separate check in
+\module{MinProof/Scope.lean}{MinProof.domain\_count} counts
+$43{,}751{,}753$ triples. The coverage proof uses the equivalence
+itself, so a correct total alone could never justify the exclusion.
+
+\subsection{A witness that can be checked by hand}
+Take the smallest triple $(3,3,3)$, of order ten. For the coefficient
+of $e_2^5$, the path term contributes $2$. A product cut contributes
+$4$ if both sides have positive even order, and $0$ otherwise.
+Of the positive cuts at $1,2,3$ only $2$ contributes. The negative
+cuts at $4,5,6$ contribute twice. Hence
+\[
+    [e_2^5]X_{S(3,3,3)}=2+4-4-4=-2.
+\]
+This example also appears as a control test in
+\module{MinProof/Scope.lean}{Scope.lean}. For the full range,
+\module{MinProofExec.lean}{MinProofExec.lean} reads proposed partitions
+$h^x k^y$ from a table indexed by order. It checks the parameters,
+including $hx+ky=n$, and computes the path products using integer
+arithmetic. A zero coefficient leaves the triple in the search.
+
+\subsection{Why the hints need no correctness assumption}
+The lemma \module{MinProof/Graph.lean}{MinProof.passes\_of\_epositive}
+shows that every $e$-positive graph in the domain satisfies the
+inequalities used by the sieve. Thus a valid test preserves every
+$e$-positive triple. The theorem \module{MinProof/Coverage.lean}{MinProof.sound}
+works for any table of proposals. Missing a useful test can leave extra
+survivors, in which case the final check fails. The theorem
+\module{MinProof/Checked.lean}{MinProof.checked} proves that the supplied
+table passes. Combining the two yields \module{MinProof.lean}{MinProof.exclusion}.
+
+For the converse, \module{T1/Tiny.lean}{T1.pos853} and
+\module{T1/Tiny.lean}{T1.pos1495} establish the two smaller cases by
+expansion. Theorem~1 supplies the third. Since the exclusion includes
+order $1{,}170$ itself, it proves uniqueness at equality as well as the
+lower bound. The declaration
+\module{Spider1170.lean}{Spider1170.unique\_minimum} combines these
+conclusions with attainment.
+\newpage
+\section{Replaying the Lean proof}\label{sec:replay}
+From the \leandir{} directory, with Lean 4.19.0, Lake, Python 3.9 or later
+and a C compiler, run
+\begin{quote}\ttfamily
+python3 replay.py -{}-cache -{}-jobs 2
+\end{quote}
+The driver fetches the mathlib cache, builds the reduction, the
+minimum-order proof and the examples, then builds the 529 batches
+with at most two running at once. The complete run assembles all
+three ranges and checks \module{Spider1170.lean}{Spider1170.lean}.
+The following declarations are in the namespace \texttt{Spider1170}.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Declaration & Conclusion\\\midrule
+\texttt{positive} & Theorem~1, $e$-positivity of $S(590,576,3)$\\
+\texttt{classification} & Theorem~2, the exact list through order 1,170\\
+\texttt{counterexample} & Negation of the proposed two-spider list\\
+\texttt{unique\_minimum} & Attainment, the lower bound and its equality case\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent\textbf{Partial replay.}
+Adding \texttt{-{}-group reduction} checks the exclusion and reduces
+positivity to the three conditions in Section~\ref{sec:positivity}.
+These conditions remain open in a partial run. Keep the \texttt{.lake}
+directory to resume the build. Logs for the batches are in
+\texttt{.lake/replay}.
+
+\paragraph{Trust assumptions.}
+The finite evaluations use \texttt{native\_decide}. This trusts Lean's
+compiler through \texttt{Lean.ofReduceBool}. The entry file prints
+the dependencies of each of the four declarations and rejects any
+axiom outside this principle and the standard logical axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{What the numerical records show.}
+The appendices give a complementary calculation in C++ and Python
+from this project. This provides concrete coefficient tests and a
+second route through the finite cases. The Lean proof checks exact
+inequalities for the mathematical conclusions. Its validity is
+independent of the floating-point operations and the intermediate
+counts reported in those appendices.
+
+\paragraph{Attribution.}
+Wang, Wang and Zhang \cite{wwz} also use labelled cuts
+(Lemma~2.2), complementary cut weights (Section~9) and a bound obtained
+by deleting a uniformly chosen label and taking a concave majorant
+(Lemma~10.1). These arguments feature in Appendices~\ref{app:cuts}
+and~\ref{app:group}. The Lean development adapts graph and path
+modules from the author's
+\href{https://github.com/CTTerrapin/CTTerrapin/blob/aa37aee061115d090eb0e9ceda82d878ac804056/papers/spiders/Spider_Classification_v3.pdf}{earlier work on shortest leg two}.
+
+\paragraph{Research disclosure.}
+C. T. Terrapin selected the target spider and directed this project.
+OpenAI's ChatGPT and Codex developed the arguments used here, wrote
+and ran the verification code, formalized the proofs and drafted and
+revised the manuscript. This preprint has not undergone independent
+peer review.
+\newpage
+
+\appendix
+\fancyhead[L]{\small\sffamily\color{ink}Numerical certificate}
+\fancyhead[R]{\small\sffamily\color{teal}C. T. Terrapin}
 \input{proof}
 
-\section{A small positive margin}
+\section{A small positive margin}\label{app:margin}
 
 A simple test illustrates why the surviving spider warrants a full
 certificate. Put $G_b=S(b+14,b,3)$ for $4\mid b$ and take $M_b$
@@ -94,14 +272,14 @@ $b$& Order & $[e_{M_b}]X_{G_b}/[e_{M_b}]P_{2b+18}$\\\midrule
 576&1,170&$3496903513/76772903407200$\\\bottomrule
 \end{tabular*}
 \end{center}
-The last ratio is about $0.00004555$. It is a useful check on the
+The Lean file \module{NewSpider/Margins.lean}{Margins.lean} checks all three ratios. The last is about $0.00004555$. It is a useful check on the
 sign and indexing of the subtractions. Its positivity alone would
 leave all other partitions to be considered.
 
 \newpage
-\section{Minimum order}
+\section{Numerical check of the minimum order}
 \label{sec:sieve}
-To prove Theorem~2 we use a different, one-sided calculation. An
+To check Theorem~2 numerically, we use a one-sided calculation. An
 individual negative coefficient eliminates a triple. It is unnecessary
 for a test to detect every graph that fails $e$-positivity.
 
@@ -156,13 +334,13 @@ Theorem~1 handles the remaining graph. This proves Theorem~2.
 Using \eqref{eq:path} directly on monomials in one or two elementary
 generators, including $e_1$, gives 30,212 positive and 7,258 zero
 coefficients for the large survivor. These 37,470 indices are a
-small portion of the full problem. Theorem~1 rests on the bounds
-of Sections~2--5, which impose no limit on the number of distinct
+small portion of the full problem. The numerical proof uses the bounds
+of Appendices~\ref{app:cuts}--\ref{sec:coverage}, which impose no limit on the number of distinct
 part sizes.
 
 \newpage
-\section{Reproducibility}\label{sec:replay}
-\subsection{Original calculation}
+\section{Replaying the numerical certificate}\label{app:replay}
+\subsection{Software and commands}
 Use Python 3.10 or later, GCC with C++17, and GMP with its C++ headers.
 In the \texttt{checks} directory run
 \begin{quote}\small
@@ -195,8 +373,8 @@ The census counts and the two small expansions appear in
 \texttt{census.txt}.
 
 \subsection{Relating the two computations}
-The bounds in Sections~2--5 reduce the problem to a collection of
-finite tests. The original programs and the Lean proof can choose
+The bounds in Appendices~\ref{app:cuts}--\ref{sec:coverage} reduce the problem to a collection of
+finite tests. The C++ programs and the Lean proof can choose
 different tests for a given family. For example, fixing $k$ copies
 of the smallest available size $d$ and retaining the lower bound $d$
 on every unknown part covers every multiplicity of $d$ at least $k$.
@@ -204,7 +382,7 @@ One successful test can therefore replace a series of separate tests.
 
 The Lean calculation uses exact integer arithmetic for its tables.
 It rounds costs upward and available budgets downward. For the grid
-of Section~4 it bounds the sum by cancelling positive increments
+of Appendix~\ref{app:cases} it bounds the sum by cancelling positive increments
 against later negative increments at the same level. Monotonicity
 ensures that when a positive increment in such a pair contributes,
 the negative increment contributes as well. The sum of the uncancelled
@@ -214,62 +392,36 @@ The minimum-order calculation uses the same domain of $43{,}751{,}753$
 triples. It reads candidate partitions, checks their weights and proves
 each required strict inequality by integer arithmetic. The statements
 of the two theorems do not depend on the intermediate counts in the
-tables or on the floating-point implementation of the original bounds.
+tables or on the floating-point implementation of the numerical bounds.
 
 \newpage
-\subsection{Checking the theorems in Lean}
-The \href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590/lean}{Lean project}
-starts with proper vertex colourings. For each graph it asks for a
-single family of natural coefficients, indexed by partitions of its
-order, that gives the elementary expansion over every finite palette.
-Every monomial uses only finitely many colours, so the same expansion
-holds for the chromatic symmetric function.
+\fancyhead[L]{\small\sffamily\color{ink}A Lean 4 formalization of the 1,170-vertex spider}
+\section*{Version history and proof files}
+The first two versions circulated as \emph{An $e$-positive spider on
+1,170 vertices}.
+\href{https://github.com/CTTerrapin/CTTerrapin/tree/d7254ccc3591dd7b61bba31d4b47926a8e1dec7a/papers/spiders/S590}{Version~1}
+presented the numerical argument.
+\href{https://github.com/CTTerrapin/CTTerrapin/tree/aa37aee061115d090eb0e9ceda82d878ac804056/papers/spiders/S590/lean}{Version~2}
+added the Lean proofs of positivity and of the unique minimum.
 
-The entry point is
-\href{https://github.com/CTTerrapin/CTTerrapin/blob/main/papers/spiders/S590/lean/Spider1170.lean}{\texttt{Spider1170.lean}}.
-The following declarations are in the namespace \texttt{Spider1170}.
-\begin{center}\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
-\toprule
-Declaration & Conclusion\\\midrule
-\texttt{positive} & Theorem~1, $e$-positivity of $S(590,576,3)$\\
-\texttt{classification} & Theorem~2, the exact list through order 1,170\\
-\texttt{counterexample} & Negation of Wang and Wang's proposed list\\
-\texttt{unique\_minimum} & Attainment, the lower bound and its equality case\\\bottomrule
-\end{tabular*}
-\end{center}
-
-With Lean 4.19.0, Lake, Python 3.9 or later and a C compiler,
-run the following command in the \texttt{lean} directory.
-\begin{quote}\small\ttfamily
-python3 replay.py -{}-cache -{}-jobs 2
-\end{quote}
-The last argument controls the number of concurrent batches.
-For a shorter check, add \texttt{-{}-group reduction}. That option
-proves the minimum-order exclusion and reduces positivity to three
-explicit finite conditions. The complete run also discharges those
-conditions and checks the final theorems.
-
-The finite evaluations use \texttt{native\_decide}, which trusts the
-Lean compiler through \texttt{Lean.ofReduceBool}. The final file prints
-the axioms of all four declarations and rejects dependencies outside
-this principle and Lean's standard logical axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-
-\paragraph{Research disclosure.}
-C. T. Terrapin directed the project and chose the target spider.
-OpenAI's ChatGPT and Codex developed the mathematical arguments,
-wrote and ran the verification code, formalized the proofs and
-drafted the manuscript. This preprint has not undergone independent
-peer review.
-
-\begin{thebibliography}{5}\small
+Version~3 corrects the omission of Wang, Wang and Zhang's earlier
+manuscript \cite{wwz}. It retitles the paper to reflect its contribution
+and describes the formalization in Sections~1--4. The theorem statements
+and proof code are unchanged. The
+\href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590}{project directory}
+contains the source, replay instructions and numerical certificate.
+\begin{thebibliography}{6}\small
 \bibitem{stan} R. P. Stanley. \emph{A symmetric function generalization of the chromatic polynomial of a graph.} Adv. Math. \textbf{111} (1995), 166--194. \href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}. Path series, Proposition 5.3.
 \bibitem{tom} F. Tom. \emph{On $e$-positivity of trees and connected partitions.}
 S\'em. Lothar. Combin. \textbf{93B} (2025), Art.~118, 12 pp.
 \href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2025/118.pdf}{Proceedings of FPSAC 2025}.
 \bibitem{zheng} K. Zheng. \emph{On the $e$-positivity of trees and spiders.} J. Combin. Theory Ser. A \textbf{189} (2022), 105608. \href{https://arxiv.org/abs/2008.05038v4}{arXiv:2008.05038v4}, Lemma 4.4.
 \bibitem{ww} D. G. L. Wang and M. M. Y. Wang. \emph{The $e$-positivity and Schur positivity of some spiders and broom trees.} Discrete Appl. Math. \textbf{325} (2023), 226--240. \href{https://doi.org/10.1016/j.dam.2022.10.012}{doi:10.1016/j.dam.2022.10.012}. Conjecture 5.1 in the published version.
+\bibitem{wwz} D. G. L. Wang, W. Z. Y. Wang and K. Zhang.
+\emph{Elementary positivity of three-legged spiders and the conjectures of Tom and Wang--Wang.}
+\href{https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf}{Manuscript}, GitHub commit
+\href{https://github.com/watsonzywang7/three-legged-spiders/commit/435c5d44750097a8cac2bebb8726e315a4df488b}{\texttt{435c5d4}}, 16 December 2026.
+Theorem~1.2 and Corollary~1.3, p.~2.
 \bibitem{schur} D. G. L. Wang and W. Z. Y. Wang. \emph{Schur positivity of three-legged spiders.} Preprint (2026). \href{https://arxiv.org/abs/2610.03464}{arXiv:2610.03464}, Theorem 1.1.
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,10 @@
-# An e-positive spider on 1,170 vertices
+# A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture
 
 **C. T. Terrapin · Lean 4.19.0**
 
 [Paper](../Spider_1170.pdf) · [Main theorems](Spider1170.lean) · [Minimum-order proof](MinProof.lean) · [Proof reduction](NewSpider/Reduction.lean)
+
+This project formalizes the classification and minimum-order result of David G. L. Wang, Watson Z. Y. Wang and K. Zhang in [*Elementary positivity of three-legged spiders and the conjectures of Tom and Wang–Wang*](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf) (16 December 2026, Theorem 1.2 and Corollary 1.3). The Lean proof checks its own finite inequalities.
 
 Lean checked that $S(590,576,3)$ is $e$-positive and is the unique smallest counterexample to the two-spider list, among triples $a \ge b \ge c \ge 3$. The order is $a+b+c+1$. In particular, every other counterexample in this domain has at least 1,171 vertices.
 
@@ -34,7 +36,7 @@ The definition in `Spider217/Polynomial.lean` requires a single family of natura
 | `Spider1170.counterexample` | Negation of the proposed list of Wang and Wang. |
 | `Spider1170.unique_minimum` | Attainment, lower bound and uniqueness. |
 
-The auxiliary theorems `Spider1170.order` and `Spider1170.outsideTom` give the vertex count and show that the graph also lies outside the list in Tom’s conjecture. [Margins](NewSpider/Margins.lean) verifies the three example ratios in Section 6 with kernel arithmetic. [Scope](MinProof/Scope.lean) counts the 43,751,753 triples and checks that an empty set of hints fails the exclusion test.
+The auxiliary theorems `Spider1170.order` and `Spider1170.outsideTom` give the vertex count and show that the graph also lies outside the list in Tom’s conjecture. [Margins](NewSpider/Margins.lean) verifies the three example ratios in Appendix E with kernel arithmetic. [Scope](MinProof/Scope.lean) counts the 43,751,753 triples and checks that an empty set of hints fails the exclusion test.
 
 ## Verification method
 
@@ -55,4 +57,4 @@ The finite evaluations use Lean's `native_decide` and therefore rely on the comp
 [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
 ```
 
-This project adapts the author's earlier spider formalization. Some of those modules load supporting tables from that project. The import closure includes the required files so a clean build can reproduce the earlier definitions. The 1,170-vertex calculation uses its own finite checks. OpenAI's ChatGPT and Codex assisted with the mathematical development, implementation and verification.
+This project adapts the author's earlier spider formalization. Some of those modules load supporting tables from that project. The import closure includes the required files so a clean build can reproduce the earlier definitions. The 1,170-vertex calculation uses its own finite checks. C. T. Terrapin selected the target and directed the project. OpenAI’s ChatGPT and Codex developed the arguments used here, wrote and ran the programs, formalized the proofs and drafted and revised the manuscript.

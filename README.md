@@ -2,10 +2,13 @@
 
 Preprints, research notes and computational work in algebraic combinatorics, representation theory and number theory. The links below lead to papers and their supporting files.
 
-**Latest result**
+**Featured Lean formalization**
 
-[An e-positive spider on 1,170 vertices](papers/spiders/S590/Spider_1170.pdf) · [Proof and code](papers/spiders/S590/) · [Lean 4 verification](papers/spiders/S590/lean/)  
-A counterexample to Wang and Wang’s Conjecture 5.1. The Lean proof includes uniqueness at the minimum order and uses native computation. Preprint for independent review.
+[**A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture**](papers/spiders/S590/Spider_1170.pdf)
+
+[David G. L. Wang, Watson Z. Y. Wang and K. Zhang](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf) established that $S(590,576,3)$ is the unique smallest counterexample (Theorem 1.2 and Corollary 1.3). This preprint presents a Lean 4 verification of $e$-positivity and the classification through 1,170 vertices for spiders with three legs of length at least three.
+
+[Formal theorems](papers/spiders/S590/lean/Spider1170.lean) · [Replay instructions and trust assumptions](papers/spiders/S590/lean/) · [Paper, sources and version history](papers/spiders/S590/)
 
 **Selected manuscripts**
 

@@ -1,24 +1,50 @@
-# An e-positive spider on 1,170 vertices
+# A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture
 
-**C. T. Terrapin · 29 December 2026 · Preprint, version 2**
+**C. T. Terrapin · 30 December 2026 · Preprint, version 3**
 
-[Read the paper (PDF)](Spider_1170.pdf) · [LaTeX source](Spider_1170.tex) · [Lean proof](lean/) · [Numerical certificate](checks/) · [Initial certificate](https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590)
+[Read the paper (PDF)](Spider_1170.pdf) · [Main theorems](lean/Spider1170.lean) · [Replay the Lean proof](lean/) · [LaTeX source](Spider_1170.tex) · [Numerical checks](checks/)
 
-Compile the paper by running `pdflatex Spider_1170.tex` twice from this directory.
+## Prior work
 
-The spider $S(590,576,3)$ is $e$-positive. Its leg lengths are measured in edges. Its shortest leg has length three, so it is a counterexample to Conjecture 5.1 in [Wang and Wang, Discrete Applied Mathematics 325 (2023)](https://doi.org/10.1016/j.dam.2022.10.012). The published conjecture lists only $S(8,5,3)$ and $S(14,9,5)$ in this range.
+David G. L. Wang, Watson Z. Y. Wang and K. Zhang established that $S(590,576,3)$ is the unique smallest counterexample to [Conjecture 5.1 of David G. L. Wang and Monica M. Y. Wang](https://doi.org/10.1016/j.dam.2022.10.012). See Theorem 1.2 and Corollary 1.3 on page 2 of [*Elementary positivity of three-legged spiders and the conjectures of Tom and Wang–Wang*](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf), posted on [16 December 2026](https://github.com/watsonzywang7/three-legged-spiders/commit/435c5d44750097a8cac2bebb8726e315a4df488b).
 
-## Lean verification
+The contribution here is a Lean 4 formalization of those results for three-legged spiders with $a\ge b\ge c\ge3$. Each leg length counts edges. The order is $a+b+c+1$.
 
-The [formal proof](lean/Spider1170.lean) establishes both theorems, including the minimum-order claim. It starts with proper vertex colourings and uses exact arithmetic for the finite bounds. The full build checks 529 ranges, the minimum-order sieve and the final theorem statements. The calculations use Lean 4.19.0 and `native_decide`, which trusts the Lean compiler. See [replay instructions and trust assumptions](lean/).
+## What Lean verifies
 
-The [first version of the paper](https://github.com/CTTerrapin/CTTerrapin/blob/d7254ccc3591dd7b61bba31d4b47926a8e1dec7a/papers/spiders/S590/Spider_1170.pdf) predates the Lean verification. Version 2 adds the formal proof and reproduction instructions in Section 8. The two theorem statements are unchanged.
+The proof begins with proper vertex colourings. It constructs one family of nonnegative integer coefficients for the elementary expansion that works for every finite palette. A separate exclusion proof covers all 43,751,753 eligible triples of order at most 1,170.
 
-## How the proof works
+| [Declaration](lean/Spider1170.lean) | Conclusion |
+| --- | --- |
+| `Spider1170.positive` | $S(590,576,3)$ is $e$-positive. |
+| `Spider1170.classification` | The complete list through order 1,170 is $S(8,5,3)$, $S(14,9,5)$ and $S(590,576,3)$. |
+| `Spider1170.counterexample` | The conjectured list of two spiders is incomplete. |
+| `Spider1170.unique_minimum` | Every counterexample has at least 1,170 vertices. Equality forces the triple $(590,576,3)$. |
+
+To replay the complete proof from this directory, run
+
+```sh
+cd lean
+python3 replay.py --cache --jobs 2
+```
+
+Lean 4.19.0 checks 529 batches of inequalities and the separate minimum-order calculation. The finite evaluations use `native_decide`, which trusts the Lean compiler. The proof uses exact arithmetic and takes no program output from Wang, Wang and Zhang or from the C++ checks below as a premise. See [requirements, partial builds and the axiom audit](lean/) and Sections 2–4 of the paper.
+
+## Version history
+
+- [Version 1](https://github.com/CTTerrapin/CTTerrapin/blob/d7254ccc3591dd7b61bba31d4b47926a8e1dec7a/papers/spiders/S590/Spider_1170.pdf) presented the numerical argument following the [initial certificate](https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590).
+- [Version 2](https://github.com/CTTerrapin/CTTerrapin/tree/aa37aee061115d090eb0e9ceda82d878ac804056/papers/spiders/S590) added the Lean verification of positivity and the unique minimum.
+- [Version 3](Spider_1170.pdf) corrects the omission of Wang, Wang and Zhang’s earlier work, retitles the paper and puts the formalization first. The theorem statements and proof code are unchanged.
+
+Compile the paper with two runs of `pdflatex Spider_1170.tex` from this directory.
+
+## Numerical certificate
+
+The appendices give a separate numerical argument. Wang, Wang and Zhang also use labelled cuts, complementary cut weights and a concave bound after deleting a uniformly chosen label. See [Lemma 2.2, Section 9 and Lemma 10.1 of their manuscript](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf).
 
 The [path and spider identities](https://arxiv.org/abs/2008.05038v4) reduce the sign question to cuts in an ordering of the parts of a partition. With no ones, the negative terms come from prefix sums of 577, 578 and 579. Reading the ordering backwards adds the reflected window 591 through 593 and doubles the expectation. The positive terms give an explicit threshold for this sum.
 
-The key step is to condition on a set of labels and remove its last member. The deleted label is uniform, so the mean weight left is known. A concave upper bound then controls the expected cost over every completion, even while many part sizes are unspecified. Further bounds separate odd and even parts. The calculation branches on multiplicities only where a bound is insufficient.
+One way to bound these terms is to condition on a set of labels and remove its last member. The deleted label is uniform, so the mean weight left is known. A concave upper bound then controls the expected cost over every completion, even while many part sizes are unspecified. Further bounds separate odd and even parts. The calculation branches on multiplicities only where a bound is insufficient.
 
 The [technical certificate](certificate.tex) compiles with two runs of `pdflatex certificate.tex`. Its sections cover the [identities and bounds](proof.tex), [one singleton](singleton.tex), [long partitions](long.tex) and [short partitions](short.tex).
 
@@ -55,4 +81,4 @@ For optional checks, run `python3 example.py`, `python3 audit_single.py` and `py
 
 ## Status and credit
 
-The numerical certificate uses integer bounds and controlled floating-point operations. The Lean proof establishes the conclusions separately. This preprint has not undergone independent peer review. C. T. Terrapin directed the project and selected the target. OpenAI’s ChatGPT and Codex developed the arguments, wrote and ran the programs, formalized the proofs and drafted the exposition. Corrections and independent reproductions are welcome.
+The numerical certificate uses integer bounds and controlled floating-point operations. The Lean proof establishes the conclusions separately. This preprint has not undergone independent peer review. C. T. Terrapin directed the project and selected the target. OpenAI’s ChatGPT and Codex developed the arguments, wrote and ran the programs, formalized the proofs and drafted and revised the exposition. Corrections and independent reproductions are welcome.
