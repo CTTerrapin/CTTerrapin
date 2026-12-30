@@ -1,0 +1,287 @@
+\section{Lower bounds from local excess}
+
+\begin{theorem}\label{thm:lower}
+For every positive integer $n$,
+\[
+ \gamma_e^*(K_n)\geq \left\lceil\frac{n^2}{29}\right\rceil,
+ \qquad
+ \gamma_e^*(S_n)\geq \left\lceil\frac{9n^2}{197}\right\rceil .
+\]
+\end{theorem}
+
+The proof uses a discharging argument and fifty finite systems of rational
+inequalities. The accompanying file \texttt{lower\_check.py} supplies the
+coefficients and checks these systems by integer arithmetic. We first explain
+how to allocate excess weight and reduce the infinite grid to finite tests.
+
+\subsection{Allocating excess}
+
+Use the norm $\|(x,y)\|=\max(|x|,|y|)$ for the king grid. For the slant grid use
+$\|(x,y)\|=\max(|x|,|y|,|x-y|)$ with the diagonal in
+direction $(1,1)$. Let $B_r(c)$ denote a closed lattice ball in the chosen
+norm. Repeat any porous exponential dominating set $D$ of the finite board
+to form $L=D+n\mathbb Z^2$. On the plane write
+\[
+ w_u(v)=2^{1-\|u-v\|},\qquad W(v)=\sum_{u\in L}w_u(v),
+ \qquad E(v)=W(v)-1.
+\]
+Each $v$ receives weight at least one from the copy of $D$ in its own
+board, since planar distances are at most board distances. Hence $E\geq 0$.
+At distance $r\geq 1$ a shell contains $8r$ or $6r$ sites, respectively.
+Thus the total mass sent by a single center is
+$M=2+\sum_{r\geq1}8r\,2^{1-r}=34$ in the king grid and, replacing $8r$
+by $6r$, $M=26$ in the slant grid. All these sums converge absolutely.
+For a square period cell $Q$ of side a multiple of $n$, put $N=|L\cap Q|$.
+Summing by translates gives
+\begin{equation}\label{eq:local-mass}
+ \sum_{v\in Q} E(v)= MN-|Q|,\qquad \frac{N}{|Q|}=\frac{|D|}{n^2}.
+\end{equation}
+Indeed, for each $u\in L\cap Q$ the contributions of its translates
+to $Q$ sum to the mass it sends to the entire plane.
+
+Let $\delta(c)$ be the distance from $c\in L$ to the nearest other
+center and put $d(c)=\min(\delta(c),7)$. We assign each center an amount
+$e(c)$ of the available excess. If $\delta(c)\leq 2$, take
+\begin{equation}\label{eq:close-local}
+ e(c)=\sum_{v\in B_1(c)}
+ \left(\mathbf 1_{v=c}+\min\{1/2,W(v)-w_c(v)\}\right).
+\end{equation}
+Otherwise, with $r=\|v-c\|$, set
+\[
+ a_{c,d}(v)=
+ \begin{cases}
+  1 & r\leq 3,\ 2r<d,\\
+  1/4 & r\leq 3,\ 2r=d,\\
+  0 & \text{otherwise},
+ \end{cases}
+ \qquad
+ e(c)=\sum_v a_{c,d(c)}(v) E(v).
+\]
+
+\begin{lemma}\label{lem:local-caps}
+The allocations satisfy $\sum_{c\in L\cap Q}e(c)\leq\sum_{v\in Q}E(v)$.
+If $\delta(c)\leq2$, then $e(c)\geq83/16$ in the king grid and
+$e(c)\geq33/8$ in the slant grid.
+\end{lemma}
+
+\begin{proof}
+First consider the centers charging a fixed $v$. A center with
+$\delta(c)\geq3$ and positive coefficient at distance $r$ has
+$\delta(c)\geq\max(3,2r)>r+1$. Thus it cannot share $v$ with a center
+using \eqref{eq:close-local}. A single charge from \eqref{eq:close-local}
+fits within $E(v)$ since $w_c(v)=1+\mathbf 1_{v=c}$ there. For $k\geq2$
+such charges their sum is at most
+$\mathbf 1_{v\in L}+k/2\leq \mathbf 1_{v\in L}+k-1\leq E(v)$.
+
+If two or more centers with $\delta\geq3$ charge $v$, their distances
+from $v$ are equal. Indeed, distances $r<s$ would force the centers
+to be at distance at most $r+s<2s$. For the common radius $r$ each
+has nearest distance exactly $2r$, hence coefficient $1/4$.
+There are at most four of them. Their open balls of radius $r$ in
+the real normed plane are pairwise disjoint and lie in the ball of
+radius $2r$ about $v$, whose area is four times as large. Summing the
+pointwise bound over one period, using translation invariance of the
+allocations, proves the first assertion.
+
+For the other assertions choose $p\ne c$ with $\|p-c\|\leq2$.
+At each $v\in B_1(c)$ with $\|v-p\|\leq2$, the minimum in
+\eqref{eq:close-local} is $1/2$. Otherwise $\|v-p\|=3$, in which case
+$z=2v-c$ has distances $2$ and $4$ to $c$ and $p$. To see this, take a
+linear form attaining the norm of $v-p=(v-c)+(c-p)$ among the signed
+coordinate forms, including $\pm(x-y)$ in the slant case. It must take
+values $1$ and $2$ on the two summands. At $z$ all centers except
+$c,p$ contribute at least $1-1/2-1/8=3/8$ in total. They contribute
+at least half this much at $v$, one step away. Adding $w_p(v)=1/4$
+gives at least $7/16$. In the king grid $B_1(c)\cap B_2(p)$ has at
+least four sites, since in each coordinate the intervals overlap in
+at least two integers. In the slant grid it contains at least $c$.
+The respective lower bounds are therefore
+$1+4/2+5\cdot7/16=83/16$ and $1+1/2+6\cdot7/16=33/8$.
+\end{proof}
+
+\subsection{Certificates for separated centers}
+
+Choose distinct centers $c_i$ with $d_i=d(c_i)\geq3$ and positive
+integer multipliers $b_i$. Let $F\subseteq L$ be a finite set of known
+centers containing them. Write
+\[
+ Z=\bigcup_i B_3(c_i),\qquad t(v)=\sum_i b_i a_{c_i,d_i}(v),
+ \qquad W_F(v)=\sum_{u\in F}w_u(v).
+\]
+Each further center belongs to
+$U=\{u\in\mathbb Z^2\setminus F:\ \|u-c_i\|\geq d_i\text{ for every }i\}$.
+A certificate is a list of nonnegative numbers $\lambda_v$ for $v\in Z$
+satisfying
+\begin{equation}\label{eq:local-dual}
+ C(u)=\sum_{v\in Z}(t(v)-\lambda_v)w_u(v)\geq0
+ \qquad(u\in U).
+\end{equation}
+It proves the bound
+\begin{align}
+ \sum_i b_i e(c_i)
+ &=\sum_{v\in Z}t(v)E(v) \notag\\
+ &\geq \sum_{v\in Z}(t(v)-\lambda_v)(W_F(v)-1)
+         +\sum_{u\in L\setminus F} C(u) \notag\\
+ &\geq \sum_{v\in Z}(t(v)-\lambda_v)(W_F(v)-1).
+ \label{eq:local-target}
+\end{align}
+The first inequality discards $\sum_v\lambda_v E(v)\geq0$.
+
+\begin{lemma}\label{lem:local-cutoff}
+Put $H=\max_{v\in Z}\|v\|$ and set $R=\max(7,2H)$ for the king grid
+and $R=4H$ for the slant grid. Suppose $F\subseteq B_{R-1}(0)$ and
+$\|c_i\|+d_i\leq R$ for each $i$. It suffices to check
+\eqref{eq:local-dual} for $u\in U\cap B_R(0)$.
+\end{lemma}
+
+\begin{proof}
+Let $q=\|u\|>R$. Write $\mathcal L$ for the signed linear forms
+defining the norm. For $v\in Z$,
+\[
+ \|u-v\|-q=\max_{\ell\in\mathcal L}
+ \bigl(-\ell(v)-(q-\ell(u))\bigr).
+\]
+The maximum is at least $-H$ by choosing a form attaining $q$.
+Consequently replacing each slack $q-\ell(u)$ by its minimum with $2H$
+does not change the maximum.
+
+In the king grid permute and sign the coordinates to write $u=(q,j)$
+with $0\leq j\leq q$. Replace it by
+$(R,R-\min(q-j,2H))$. In the slant grid, represent $(x,y)$ by
+$(x,y,0)$. Permuting the three entries and subtracting the new third
+entry from the first two permutes their signed differences and hence
+the defining forms. This operation and simultaneous sign reversal
+bring $u$ to $(q,j)$ with $0\leq j\leq q/2$ by using the smaller of
+the two gaps adjacent to the median. Replace it by $(R,\min(j,2H))$.
+In both grids these replacements preserve all truncated slacks. In
+the slant case this follows from $q-j\geq q/2\geq2H$ and
+$R-\min(j,2H)\geq2H$.
+
+Undo the symmetry to obtain $u'$ with $\|u'\|=R$. We have $u'\in U$
+by the hypotheses and $w_u(v)=2^{R-q}w_{u'}(v)$ throughout $Z$.
+Thus $C(u)=2^{R-q} C(u')\geq0$ as required.
+\end{proof}
+
+\subsection{The finite inequalities}
+
+Here are the exact statements certified by \eqref{eq:local-target}.
+All descriptions are up to translation and the norm symmetries used
+in Lemma~\ref{lem:local-cutoff}. The set $F$ consists of the listed
+centers and any specified extra center.
+
+\begin{lemma}\label{lem:local-single}
+For a single center $c=0$ with $d=d(c)\geq3$, if $d<7$ choose
+any nearest neighbor and put it at $(d,j)$ by symmetry.
+The slant grid satisfies $e(c)\geq37/9$. In the king grid,
+\[
+ e(c)\geq
+ \begin{cases}
+ 259/50 & d=3,\\
+ 247/50 & d=5,\ j=0,\\
+ 5 & \text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{lemma}\label{lem:local-group}
+In the king grid the following inequalities hold.
+\begin{enumerate}
+ \item If $c=0$, $p=(5,0)$, $d(c)=5$ and $d(p)=4$, then
+ $4e(c)+e(p)\geq25$.
+ \item Let $p=0$ and let $A$ be any nonempty subset of
+ $\{(\pm5,0),(0,\pm5)\}$ consisting of centers.
+ If $d=5$ at $p$ and all centers in $A$, then
+ $e(p)+\sum_{c\in A}e(c)\geq5(1+|A|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Verification of Lemmas~\ref{lem:local-single}
+and~\ref{lem:local-group}]
+For a single center use multiplier one. When $d<7$ fix $(d,j)$ as an
+extra center for each $0\leq j\leq d$ in the king grid and
+$0\leq j\leq\lfloor d/2\rfloor$ in the slant grid. For $d=7$ use
+no extra center. The symmetry reductions in
+Lemma~\ref{lem:local-cutoff} prove coverage of these cases.
+
+For the first group inequality use multipliers $4,1$ and fix as an
+extra center any nearest neighbor of $p$. Its distance from $c$ is
+at least five. After reflection in the horizontal axis its coordinates
+must be $(x,4)$ for $5\leq x\leq8$ or $(9,y)$ for $0\leq y\leq4$.
+For the second group inequality use multipliers one with no extra
+center. Up to square symmetry the subsets are a singleton, an adjacent
+pair, an opposite pair, a triple and the full set.
+
+For single centers $H=3$, and for both group inequalities $H=8$.
+In each case the hypotheses of Lemma~\ref{lem:local-cutoff} hold.
+The following counts record the finite checks, with a source test
+meaning one instance of \eqref{eq:local-dual}.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Code & Configuration & Cases & Source tests \\
+\midrule
+K & King single & 23 & 3306 \\
+S & Slant single & 13 & 5262 \\
+P & King pair & 9 & 8811 \\
+A & King axial group & 5 & 4500 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \texttt{lower\_check.py} stores the nonzero coefficients as
+integers $10^6\lambda_v$ indexed from zero in lexicographic order
+on $Z$. The coefficients were found by linear programming to maximize
+the last expression in \eqref{eq:local-target}, then rounded down
+after a small contraction where needed. Verification requires no
+optimization. Put $a_v=10^6(t(v)-\lambda_v)$ and $B=2R$.
+For each tested $u$ and each $u\in F$ the checker computes the integer
+\[
+ T(u)=\sum_{v\in Z} a_v 2^{B+1-\|u-v\|}.
+\]
+It verifies $T(u)\geq0$ for every tested $u\in U$ and, for each claimed
+lower bound $g$, checks
+\[
+ 450\left(\sum_{u\in F}T(u)-2^B\sum_{v\in Z}a_v\right)
+ \geq (450g)10^6 2^B .
+\]
+All $450g$ are integers. Running \texttt{python3 lower\_check.py}
+verifies all fifty cases. Equations~\eqref{eq:local-dual}
+and~\eqref{eq:local-target} give the two lemmas.
+\end{proof}
+
+\subsection{Balancing the king grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+For the slant grid, Lemmas~\ref{lem:local-caps} and~\ref{lem:local-single}
+give $e(c)\geq37/9$ everywhere. For the king grid we show that
+the average of $e(c)$ over the centers in a period cell is at least five.
+
+Call a center $c$ deficient if $e(c)<5$. By the same two lemmas it
+has $d(c)=5$, every nearest neighbor lies on a coordinate axis through
+$c$, and $5-e(c)\leq3/50$. Assign $c$ to a nearest neighbor $p$,
+breaking ties in lexicographic order of the displacement vector. A
+given $p$ can receive at most four assignments. For any $p$ receiving
+at least one assignment let $A_p$ denote the assigned centers.
+We have $\delta(p)\leq5$.
+
+If $\delta(p)\leq3$, then $e(p)\geq259/50$. Moreover, a center
+within distance three of $p$ other than $p$ lies within distance four
+of at least one of the four possible assigned positions. Indeed, take
+a nonzero coordinate of its displacement and move five units from
+$p$ in that coordinate with the same sign. That position cannot be
+deficient. Hence $|A_p|\leq3$ and the combined deficit is at most
+$9/50\leq e(p)-5$.
+
+If $\delta(p)=4$, the first part of Lemma~\ref{lem:local-group} gives
+$5-e(c)\leq(e(p)-5)/4$ for each $c\in A_p$. If $\delta(p)=5$,
+the second part gives $\sum_{c\in A_p}(5-e(c))\leq e(p)-5$ directly.
+In every case $p$ is itself nondeficient and covers the combined
+deficit. Thus the groups are disjoint and have mean at least five.
+The assignments are periodic, so this accounting also holds modulo a
+period cell, which we may take of side greater than twenty.
+
+By Lemma~\ref{lem:local-caps} and \eqref{eq:local-mass},
+$|Q|\leq(34-5)N$ in the king grid and
+$|Q|\leq(26-37/9)N=(197/9)N$ in the slant grid.
+Substituting $N/|Q|=|D|/n^2$ and using integrality proves the result.
+\end{proof}

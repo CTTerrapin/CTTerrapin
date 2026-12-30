@@ -1,0 +1,12 @@
+king windows 99225 threshold 131072
+ sides 0 minimum, u, v, b, c 131074 17 17 7 0
+ sides 1 minimum, u, v, b, c 131106 17 16 2 2
+ sides 2 minimum, u, v, b, c 131146 16 18 11 1
+king-198.csv sites 1698 phases 2 2 min 131074 threshold 131072 strict margin x 10^10 1500000000000
+king-218.csv sites 2033 phases 0 0 min 131074 threshold 131072 strict margin x 10^10 1357797874406
+slant windows 22743 threshold 512
+ sides 0 minimum, u, v, b, c 512 9 9 3 0
+ sides 1 minimum, u, v, b, c 522 8 9 2 2
+ sides 2 minimum, u, v, b, c 528 8 8 3 0
+slant-252.csv sites 3334 phases 1 2 min 512 threshold 512 strict margin x 10^10 1580000000000
+slant-415.csv sites 8673 phases 3 0 min 512 threshold 512 strict margin x 10^10 10677028806796

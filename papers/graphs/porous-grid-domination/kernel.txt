@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Grid.lean
+Checking Walk.lean
+Checking Transfer.lean
+Checking Local.lean
+'Grid.kingInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.slantInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullBand.lean
+'Grid.full_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.large_king' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.large_slant' depends on axioms: [propext, Classical.choice, Quot.sound]

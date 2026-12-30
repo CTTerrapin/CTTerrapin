@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Grid.lean
+Checking Walk.lean
+Checking Transfer.lean
+Checking Bounds.lean
+Checking Consequences.lean
+Checking Windows.lean
+'Grid.slantWindows' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.kingWindows' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking Main.lean
+'Grid.against_conjecture_3_7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.walk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.walk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.king_rect' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.slant_rect' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.against_conjecture_3_4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.against_theorem_3_1' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.against_theorem_3_5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

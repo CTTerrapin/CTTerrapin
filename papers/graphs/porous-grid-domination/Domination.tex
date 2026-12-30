@@ -1,0 +1,296 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[left=1.01in,right=1.01in,top=.98in,bottom=1.0in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{sea}{HTML}{00655F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Porous exponential domination on king and slant grids},pdfauthor={C. T. Terrapin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\small\sffamily\color{ink}C. T. Terrapin}
+\fancyhead[R]{\small\sffamily\color{sea}Porous exponential domination}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 1 \quad / \quad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\noindent{\color{sea}\sffamily\small\bfseries GRAPH THEORY \quad / \quad RESEARCH PREPRINT}\par
+\vspace{8pt}
+\noindent{\color{ink}\LARGE\bfseries Porous exponential domination\\[2pt]on king and slant grids\par}
+\vspace{8pt}
+\noindent{\sffamily C. T. Terrapin}\par
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For a finite grid, how few centers suffice if a center contributes
+$2^{1-d}$ at graph distance $d$ and every vertex must receive at least
+one unit? We give constructions of asymptotic densities $1/27$ on
+king grids and $1/21$ on slant grids. A boundary rule makes the
+constructions work on rectangles, giving counterexamples to two
+lower bounds and two conjectures of Dairyko and Young. We verify
+these upper bounds in Lean~4. Separate arguments give lower bounds
+of $1/29$ and $9/197$ for the respective densities, and an exhaustive
+computation proves optimality among patterns with at most six
+centers per period cell.
+
+\section{Results}
+
+On the integer rectangle $[0,w-1]\times[0,h-1]$, join horizontal and
+vertical neighbors. The king grid also has both diagonals of every
+unit square. The slant grid adds only the diagonal with displacement
+$(1,1)$. Write $K_n,S_n$ for the corresponding $n$ by $n$ graphs.
+We follow the porous convention of Dairyko and Young~\cite{DY}.
+A set $D$ of centers dominates if
+\[
+ W_D(v)=\sum_{u\in D}2^{1-d(u,v)}\ge1\quad\text{for all }v.
+\]
+Distance is measured in the whole graph. Write $\gamma_e^*$ for
+the least cardinality of such a set.
+
+\begin{theorem}\label{thm:upper}
+Let $P=2w+2h-4$. In each row of the table there exists a dominating
+set $D$ with the stated bound.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Grid & Hypotheses & Cardinality bound\\
+\midrule
+King & $w,h\ge35$ & $81|D|\le 3wh+26P$\\
+Slant & $w,h\ge19$ & $63|D|\le 3wh+20P$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+For squares, Theorems~\ref{thm:upper} and~\ref{thm:lower} give
+\[
+ \frac1{29}\le\frac{\gamma_e^*(K_n)}{n^2}
+    \le\frac1{27}+O(1/n),\qquad
+ \frac9{197}\le\frac{\gamma_e^*(S_n)}{n^2}
+    \le\frac1{21}+O(1/n).
+\]
+Section~\ref{sec:period} classifies equality at the two upper
+densities within a bounded periodic search. It also constructs
+uncountably many king patterns of density $1/27$ with no pair of
+independent periods. The unrestricted optimal densities remain open.
+
+\subsection{Comparison with earlier bounds}
+The labels below refer to the 2020 chapter~\cite{DY}. Each named
+statement gives a lower bound $\ceil{n^2/b}$ on the graph indicated.
+The last column gives a range on which our result is strictly smaller.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Grid & Statement in \cite{DY} & $b$ & Counterexamples\\
+\midrule
+King & Conjecture 3.4 & $23$ & $n\ge198$\\
+King & Theorem 3.1 & $23.3095033018$ & $n\ge218$\\
+Slant & Conjecture 3.7 & $19$ & $n\ge252$\\
+Slant & Theorem 3.5 & $19.7344975348$ & $n\ge415$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the preprint~\cite{DYpre} the slant section ends with a differently
+numbered conjecture repeating the king expression. We use the slant
+statement in the published chapter. The earlier constructions there
+use densities $1/23$ and $1/19$.
+
+To verify the last column, take $m=27$ or $21$, respectively.
+Theorem~\ref{thm:upper} gives
+\[
+ |D|\le\left\lfloor\frac{3n^2+4(m-1)(n-1)}{3m}\right\rfloor .
+\]
+The ratio
+$1/m+4(m-1)(n-1)/(3mn^2)$ decreases for $n\ge2$.
+Direct substitution makes it strictly less than $1/b$ at
+$n=199,218,253,415$, respectively. At $198$ and $252$ the integer
+bounds are $1704$ and $3342$, respectively, and multiplying by $23$
+and $19$ gives values strictly below $n^2$. All decimal comparisons
+here use the exact rationals displayed in the table.
+
+\section{A boundary rule on rectangles}
+
+For displacement $(i,j)$ the two metrics are
+\[
+ d_K=\max(|i|,|j|),\qquad d_S=\max(|i|,|j|,|i-j|).
+\]
+Each edge changes each defining linear form by at most one, proving
+the lower estimates for walk lengths. Moving diagonally until one
+coordinate agrees, then axially, attains the king distance. In the
+slant case do this when $ij\ge0$ and use only axis steps otherwise.
+These walks stay in the rectangle.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Use parameters $(r,m,a)=(17,27,5)$ for the king graph and
+$(9,21,8)$ for the slant graph. For phases $b\bmod m$, $c\bmod3$
+take the union of
+\begin{align*}
+ &\{(x,y): x+ay\equiv b\pmod m\},\\
+ &\{(x,y)\text{ on the perimeter}: x+y\equiv c\pmod3\}.
+\end{align*}
+All sets here are restricted to the rectangle. We prove domination
+for \emph{every} choice of phases, then choose phases to reduce the size.
+
+\paragraph{Translating to a window.}
+For a target $(x,y)$ set
+$o_x=\min(\max(x-r,0),w-2r-1)$ and define $o_y$ analogously with
+$y,h$. Subtracting $(o_x,o_y)$ gives a target $(u,v)$ in the
+window $\{0,\ldots,2r\}^2$ contained in the board after translation.
+If $u<r$ then the left edge is a true board edge. If $u>r$ the
+right edge is a true board edge. For $u=r$ use neither vertical
+edge. Make the corresponding choices for $v$. This designates zero,
+one or two sides, including the appropriate corner in the last case.
+Both congruences remain of the same form with shifted phases.
+
+\paragraph{Local check.}
+Inside the window use all sites of the first congruence and sites
+of the second congruence only on the designated sides. Count
+intersections once. For each selected site at distance $d\le r$
+add the integer $2^{r+1-d}$, ignoring all other sites. The minimum
+scores by number of designated sides are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Grid & Cases & No sides & One side & Two sides & Required $2^r$\\
+\midrule
+King & 99,225 & 131,074 & 131,106 & 131,146 & 131,072\\
+Slant & 22,743 & 512 & 522 & 528 & 512\\
+\bottomrule
+\end{tabular}
+\end{center}
+For completeness the enumeration is the following finite loop.
+\begin{verbatim}
+for (u,v) in the window:
+    for b in 0,...,m-1 and c in 0,1,2:
+        score = 0
+        for (i,j) in the window:
+            line  = ((i+a*j) mod m == b)
+            guard = (i,j) on a designated side and (i+j) mod 3 == c
+            d = distance from (u,v) to (i,j)
+            if (line or guard) and d <= r:
+                score += 2^(r+1-d)
+        check score >= 2^r
+\end{verbatim}
+There are $(2r+1)^2\cdot3m$ cases per graph. The two threshold
+tests are checked in \texttt{Windows.lean}. An independent integer
+implementation in \texttt{check.py} computes the minima by summing
+the two congruence classes separately and subtracting their overlap.
+Each window site used in the check translates to an actual center.
+Dividing by $2^r$ and restoring omitted nonnegative contributions proves
+domination, including at boundary vertices.
+
+\paragraph{Counting centers.}
+Choose $c$ to minimize the number $p$ of perimeter sites selected,
+so $3p\le P$. Among the remaining $wh-p$ sites choose the least
+populated class of $x+ay\bmod m$. Hence
+\[
+ |D|\le p+\frac{wh-p}{m}\le\frac{3wh+(m-1)P}{3m}.
+\]
+This proves both estimates.
+\end{proof}
+
+\subsection{Finite examples}
+Break ties in each minimization by the least nonnegative phase.
+The accompanying CSV files give the full coordinate lists with
+origin $(0,0)$. A direct sum over their centers, truncated at the
+same radius as above, gives the last column. This check uses no
+window argument.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Grid & $n$ & $b$ (phase) & $c$ & $|D|$ & Earlier lower bound & Min.\ score\\
+\midrule
+King & 198 & 2 & 2 & 1,698 & 1,705 & 131,074\\
+King & 218 & 0 & 0 & 2,033 & 2,039 & 131,074\\
+Slant & 252 & 1 & 2 & 3,334 & 3,343 & 512\\
+Slant & 415 & 3 & 0 & 8,673 & 8,728 & 512\\
+\bottomrule
+\end{tabular}
+\end{center}
+The examples give upper bounds. We do not assert minimality of
+any listed set or of the first side length in any range.
+
+\subsection{A difficulty with the earlier local estimate}
+Section~2.1 of the preprint~\cite{DYpre} groups outside vertices by
+a nearest vertex $v_i$ of a subgrid $H$, allowing ties. Let $S_i$
+be this group together with $v_i$, and $x_i=W_{S_i\cap D}(v_i)$.
+The triangle inequality gives
+\[
+ W_{S_i\cap D}(v_j)\ \ge\ x_i\,2^{-d(v_i,v_j)}
+\]
+term by term. The estimate used there has the opposite direction.
+For a strict instance take $[-4,4]^2$, all its vertices as $D$,
+$H=[-3,3]^2$, $v_i=(3,0)$, $v_j=(3,1)$ and $u=(4,1)$. In both
+graphs $u$ is outside $H$ and tied for nearest at $v_i,v_j$.
+All three pairwise distances are one. The contribution from $u$
+is $1$ on the left and $1/2$ on the right, and every other term
+has the same weak inequality. Thus the local comparison fails even
+on a centered subgrid. The finite examples above directly test the
+numerical statements independently of this diagnosis.
+
+\input{lower}
+\input{period}
+
+\section{Verification and provenance}
+\subsection{An independent proof with a wider border}
+
+All four strict comparisons also admit a proof that uses only
+kernel reduction for finite checks. This version gives a larger
+common threshold. Take the same $(r,m,a)$ as in
+Theorem~\ref{thm:upper}, with $w=h=n\ge12000$. Choose a least
+populated residue of $x+ay\bmod m$. Add every vertex within
+the outermost $r$ rows or columns on all four sides. The resulting
+set has size at most
+\[
+  n^2/m + n^2-(n-2r)^2 \le n^2/m+4rn .
+\]
+The added vertices dominate themselves. At any remaining vertex
+the full centered window fits within the board. It suffices to
+check each residue at its center. For the $27$ king and $21$ slant
+residues, \texttt{Local.lean} lists subsets of the corresponding
+lattices in those windows, with $173$ and $111$ entries in total
+respectively. Lean checks distinctness, membership and the score
+threshold of each list with \texttt{decide +kernel}. In
+\texttt{FullBand.lean}, translation and counting give the stated
+estimate. For $n\ge12000$ the ratios $1/27+68/n$ and $1/21+36/n$
+are strictly below $1/23.3095033018$ and $1/19.7344975348$,
+respectively. This proves the failures of both theorems and both
+conjectures without the larger boundary computation.
+
+\subsection{Formal scope and credits}
+The formal project uses Lean 4.19.0 and the corresponding mathlib
+release. \texttt{Walk.lean} proves lower and matching upper bounds
+for walk lengths. \texttt{Transfer.lean} and \texttt{Bounds.lean}
+carry the two window tests to arbitrary rectangles and bound the
+chosen classes. \texttt{Main.lean} states the two rectangle results
+and the four strict comparisons. The finite window tests use
+\texttt{native\_decide}, adding \texttt{Lean.ofReduceBool} to the
+usual axioms and relying on compiled evaluation. The discharging
+proof and periodic classification are separate mathematical and
+computational arguments, checked with Python and C++ respectively.
+
+This is a preprint under the pen name C. T. Terrapin. The author
+commissioned the investigation and authorized publication.
+OpenAI's ChatGPT and Codex selected the problem, developed the
+constructions and arguments, wrote the manuscript and code, and
+ran the checks. Independent review is invited.
+
+\begin{thebibliography}{9}
+\bibitem{DY}
+M. Dairyko and M. Young,
+\emph{A linear programming method for exponential domination},
+in \emph{The Golden Anniversary Celebration of the National
+Association of Mathematicians}, Contemporary Mathematics
+\textbf{759}, American Mathematical Society, 2020.
+\href{https://doi.org/10.1090/conm/759/15273}{doi:10.1090/conm/759/15273}.
+\bibitem{DYpre}
+M. Dairyko and M. Young, \emph{A linear programming method for
+exponential domination}, preprint, 2018.
+\href{https://arxiv.org/abs/1801.06404v2}{arXiv:1801.06404v2}.
+\end{thebibliography}
+\end{document}

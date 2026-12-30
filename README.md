@@ -1,8 +1,18 @@
 # C. T. Terrapin
 
-Preprints, research notes and computational work in algebraic combinatorics, representation theory and number theory. The links below lead to papers and their supporting files.
+Preprints, research notes and computational work in graph theory, algebraic combinatorics, representation theory and number theory. The links below lead to papers and their supporting files.
 
-**Featured Lean formalization**
+## Grid graphs
+
+[**Packing colorings of the diagonal grid below the conjectured bound**](https://github.com/CTTerrapin/diagonal-grid-packing/blob/main/Packing.pdf)
+
+Counterexamples to Kittipassorn and Suriya’s Conjecture 5 at 18, 22, 24, 26 and every even radius at least 30. The construction saves one color for every 24 units of radius, up to rounding. [Lean theorems](https://github.com/CTTerrapin/diagonal-grid-packing/blob/main/Main.lean) · [Code and replay instructions](https://github.com/CTTerrapin/diagonal-grid-packing)
+
+[**Porous exponential domination on king and slant grids**](https://github.com/CTTerrapin/CTTerrapin/blob/main/papers/graphs/porous-grid-domination/Domination.pdf)
+
+Rectangular constructions with limiting densities 1/27 and 1/21. Four finite examples test the earlier bounds directly. [Lean theorems](https://github.com/CTTerrapin/CTTerrapin/blob/main/papers/graphs/porous-grid-domination/Main.lean) · [Coordinate lists and checks](https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/graphs/porous-grid-domination)
+
+## Featured Lean formalization
 
 [**A Lean 4 Formalization of the Smallest Counterexample to Wang and Wang’s e-Positivity Conjecture**](papers/spiders/S590/Spider_1170.pdf)
 
@@ -14,6 +24,7 @@ Preprints, research notes and computational work in algebraic combinatorics, rep
 
 | Subject | Repositories |
 | --- | --- |
+| Grid graphs | [Packing colorings](https://github.com/CTTerrapin/diagonal-grid-packing) · [Porous exponential domination](https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/graphs/porous-grid-domination) |
 | Spiders | [1,170-vertex Lean proof](https://github.com/CTTerrapin/spider-1170-lean) · [Classification with shortest leg two](https://github.com/CTTerrapin/spider-classification-lean) · [Tom’s conjecture through 277 vertices](https://github.com/CTTerrapin/tom-spider-counterexamples) |
 | Kostka–Foulkes coefficients | [Common recurrence](https://github.com/CTTerrapin/kostka-foulkes-recurrence) · [Monotonicity](https://github.com/CTTerrapin/kostka-foulkes-monotonicity) · [Equality cases](https://github.com/CTTerrapin/kostka-foulkes-equality) |
 | Representation theory | [Verma module signatures](https://github.com/CTTerrapin/singular-verma-signatures) · [Bruhat matchings](https://github.com/CTTerrapin/bruhat-matchings) |
