@@ -10,19 +10,23 @@ Preprints, research notes and computational work in algebraic combinatorics, rep
 
 [Formal theorems](papers/spiders/S590/lean/Spider1170.lean) · [Replay instructions and trust assumptions](papers/spiders/S590/lean/) · [Paper, sources and version history](papers/spiders/S590/)
 
-**Selected manuscripts**
+## Project repositories
 
-- [A classification of e-positive spiders with shortest leg two](papers/spiders/Spider_Classification_v3.pdf) · [Lean proofs and data](supplements/Spider_Classification_v3.zip)
-- [The minimal common recurrence for stretched Kostka–Foulkes coefficients](papers/kostka-foulkes/Kostka_ALCO.pdf) · [Computations](supplements/Kostka_checks.zip)
-- [A chamber-dependent correction to the Lariviere–Yee recurrence for signature characters of Verma modules](papers/signatures/Chamber_Sign_Review.pdf)
-- [Factorial separation from perfect powers in Lean 4](papers/factorials/Factorial_Separation_v2.pdf) · [Lean project](https://github.com/CTTerrapin/factorial-separation)
-- [Long runs of Legendre symbols of n! + 1 near a prime](papers/legendre-symbols/Factorial_Runs.pdf) · [Computations](supplements/Computations.zip)
+| Subject | Repositories |
+| --- | --- |
+| Spiders | [1,170-vertex Lean proof](https://github.com/CTTerrapin/spider-1170-lean) · [Classification with shortest leg two](https://github.com/CTTerrapin/spider-classification-lean) · [Tom’s conjecture through 277 vertices](https://github.com/CTTerrapin/tom-spider-counterexamples) |
+| Kostka–Foulkes coefficients | [Common recurrence](https://github.com/CTTerrapin/kostka-foulkes-recurrence) · [Monotonicity](https://github.com/CTTerrapin/kostka-foulkes-monotonicity) · [Equality cases](https://github.com/CTTerrapin/kostka-foulkes-equality) |
+| Representation theory | [Verma module signatures](https://github.com/CTTerrapin/singular-verma-signatures) · [Bruhat matchings](https://github.com/CTTerrapin/bruhat-matchings) |
+| Number theory | [Factorial separation in Lean](https://github.com/CTTerrapin/factorial-separation) · [Legendre symbol runs](https://github.com/CTTerrapin/factorial-legendre-runs) |
+| Set systems | [Frequencies in union-closed families](https://github.com/CTTerrapin/union-closed-frequencies) |
 
 ## Reading guide
 
 The papers and notes below are working research. Several use substantial AI assistance, including draft proofs, writing and code. The individual documents give their own credits and assumptions. This collection includes unsigned notes and makes no claim of peer review. Some working copies retain the draft labels used when they first circulated.
 
 ### Spiders and chromatic symmetric functions
+
+[Wang, Wang and Zhang](https://github.com/watsonzywang7/three-legged-spiders/blob/435c5d44750097a8cac2bebb8726e315a4df488b/spiders.pdf) also established the classification of 6,053 spiders with shortest leg two and the unique smallest counterexample to Tom’s conjecture (Theorem 1.1 and Corollary 1.3).
 
 - **[A classification of e-positive spiders with shortest leg two](papers/spiders/Spider_Classification_v3.pdf)** · 22 pages  
   Version 3. Includes the classification of 6,053 spiders and a bound on the shortest leg.
@@ -31,7 +35,7 @@ The papers and notes below are working research. Several use substantial AI assi
 - **[A 217-vertex counterexample to Tom’s list](papers/spiders/Spider217_Lean_Report.pdf)** · 1 page  
   One-page account of the Lean proof for S(193, 21, 2).
 - **[A possible counterexample to Conjecture 2.16](papers/spiders/Spider_217_Review.pdf)** · 2 pages  
-  Original calculation for the 217-vertex example.
+  Initial calculation for the 217-vertex example.
 
 [All 6,053 triples (CSV)](supplements/Spider_Classification.csv) · [Version 3 manuscript, Lean source and checks (ZIP)](supplements/Spider_Classification_v3.zip)
 
@@ -61,7 +65,7 @@ The papers and notes below are working research. Several use substantial AI assi
 - **[Recovering a table from one row](papers/signatures/Signature_Recovery.pdf)** · 6 pages  
   Selected entries modulo three identify a table in this setting.
 
-[Version 1 project and verification material](https://github.com/CTTerrapin/singular-verma-signatures)
+[Expanded paper, version 1 and verification material](https://github.com/CTTerrapin/singular-verma-signatures)
 
 ### Bruhat matchings and weak order
 
