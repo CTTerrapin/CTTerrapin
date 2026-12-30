@@ -1,12 +1,18 @@
 # An e-positive spider on 1,170 vertices
 
-**C. T. Terrapin · 29 December 2026 · Preprint, version 1**
+**C. T. Terrapin · 29 December 2026 · Preprint, version 2**
 
-[Read the paper (PDF)](Spider_1170.pdf) · [LaTeX source](Spider_1170.tex) · [Verification code](checks/) · [Initial certificate](https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590)
+[Read the paper (PDF)](Spider_1170.pdf) · [LaTeX source](Spider_1170.tex) · [Lean proof](lean/) · [Numerical certificate](checks/) · [Initial certificate](https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590)
 
 Compile the paper by running `pdflatex Spider_1170.tex` twice from this directory.
 
 The spider $S(590,576,3)$ is $e$-positive. Its leg lengths are measured in edges. Its shortest leg has length three, so it is a counterexample to Conjecture 5.1 in [Wang and Wang, Discrete Applied Mathematics 325 (2023)](https://doi.org/10.1016/j.dam.2022.10.012). The published conjecture lists only $S(8,5,3)$ and $S(14,9,5)$ in this range.
+
+## Lean verification
+
+The [formal proof](lean/Spider1170.lean) establishes both theorems, including the minimum-order claim. It starts with proper vertex colourings and uses exact arithmetic for the finite bounds. The full build checks 529 ranges, the minimum-order sieve and the final theorem statements. The calculations use Lean 4.19.0 and `native_decide`, which trusts the Lean compiler. See [replay instructions and trust assumptions](lean/).
+
+The [first version of the paper](https://github.com/CTTerrapin/CTTerrapin/blob/d7254ccc3591dd7b61bba31d4b47926a8e1dec7a/papers/spiders/S590/Spider_1170.pdf) predates the Lean verification. Version 2 adds the formal proof and reproduction instructions in Section 8. The two theorem statements are unchanged.
 
 ## How the proof works
 
@@ -49,4 +55,4 @@ For optional checks, run `python3 example.py`, `python3 audit_single.py` and `py
 
 ## Status and credit
 
-The proof uses integer bounds and explicitly bounded floating-point operations. It has not been formalized in a proof assistant or independently peer reviewed. C. T. Terrapin directed the project and selected the target. ChatGPT developed the arguments, wrote and ran the programs, and drafted the exposition. Corrections and independent reproductions are welcome.
+The numerical certificate uses integer bounds and controlled floating-point operations. The Lean proof establishes the conclusions separately. This preprint has not undergone independent peer review. C. T. Terrapin directed the project and selected the target. OpenAI’s ChatGPT and Codex developed the arguments, wrote and ran the programs, formalized the proofs and drafted the exposition. Corrections and independent reproductions are welcome.

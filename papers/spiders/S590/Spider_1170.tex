@@ -8,7 +8,7 @@
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
 \fancyhead[L]{\small\sffamily\color{ink}C. T. Terrapin}
 \fancyhead[R]{\small\sffamily\color{teal}An $e$-positive spider on 1,170 vertices}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 1 \quad / \quad 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad / \quad Version 2 \quad / \quad 29 December 2026}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \setlength{\parindent}{1.3em}
 \setlength{\parskip}{2.5pt}
@@ -21,7 +21,7 @@
 \newcommand{\theoremtext}[2]{\par\medskip\noindent\textbf{Theorem #1.}\enspace\emph{#2}\par\medskip}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\bfseries\color{teal}ALGEBRAIC COMBINATORICS \quad / \quad PREPRINT \quad / \quad 29 DECEMBER 2026}\par
+\noindent{\small\sffamily\bfseries\color{teal}ALGEBRAIC COMBINATORICS \quad / \quad PREPRINT V2 \quad / \quad 29 DECEMBER 2026}\par
 \vspace{9pt}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont An $e$-positive spider on 1,170 vertices\par}
 \noindent{\sffamily\color{teal}\large A counterexample to a conjecture of Wang and Wang\par}
@@ -71,9 +71,10 @@ bound is too large, we reveal more information about the remaining
 parts. Section~\ref{sec:coverage} accounts for every family in the
 final calculation.
 
-\medskip\noindent\textbf{Verification.} The proof and code are available in the
-\href{https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590}{versioned computational record}.
-The finite checks use integer bounds and controlled rounding. Independent review is invited.
+\medskip\noindent\textbf{Verification.} Both theorems have been checked in
+\href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590/lean}{Lean 4}.
+The \href{https://github.com/CTTerrapin/CTTerrapin/tree/9bea365bd9cdbd9379d3c00d0e46b2d961e8bb0a/papers/spiders/S590}{original computational certificate}
+uses a separate implementation. See Section~\ref{sec:replay} for the trust assumptions and instructions.
 \newpage
 \input{proof}
 
@@ -160,7 +161,8 @@ of Sections~2--5, which impose no limit on the number of distinct
 part sizes.
 
 \newpage
-\section{Reproducibility}
+\section{Reproducibility}\label{sec:replay}
+\subsection{Original calculation}
 Use Python 3.10 or later, GCC with C++17, and GMP with its C++ headers.
 In the \texttt{checks} directory run
 \begin{quote}\small
@@ -192,12 +194,74 @@ and count of unresolved leaves. That last column must vanish.
 The census counts and the two small expansions appear in
 \texttt{census.txt}.
 
+\subsection{Relating the two computations}
+The bounds in Sections~2--5 reduce the problem to a collection of
+finite tests. The original programs and the Lean proof can choose
+different tests for a given family. For example, fixing $k$ copies
+of the smallest available size $d$ and retaining the lower bound $d$
+on every unknown part covers every multiplicity of $d$ at least $k$.
+One successful test can therefore replace a series of separate tests.
+
+The Lean calculation uses exact integer arithmetic for its tables.
+It rounds costs upward and available budgets downward. For the grid
+of Section~4 it bounds the sum by cancelling positive increments
+against later negative increments at the same level. Monotonicity
+ensures that when a positive increment in such a pair contributes,
+the negative increment contributes as well. The sum of the uncancelled
+positive increments bounds every admissible choice.
+
+The minimum-order calculation uses the same domain of $43{,}751{,}753$
+triples. It reads candidate partitions, checks their weights and proves
+each required strict inequality by integer arithmetic. The statements
+of the two theorems do not depend on the intermediate counts in the
+tables or on the floating-point implementation of the original bounds.
+
+\newpage
+\subsection{Checking the theorems in Lean}
+The \href{https://github.com/CTTerrapin/CTTerrapin/tree/main/papers/spiders/S590/lean}{Lean project}
+starts with proper vertex colourings. For each graph it asks for a
+single family of natural coefficients, indexed by partitions of its
+order, that gives the elementary expansion over every finite palette.
+Every monomial uses only finitely many colours, so the same expansion
+holds for the chromatic symmetric function.
+
+The entry point is
+\href{https://github.com/CTTerrapin/CTTerrapin/blob/main/papers/spiders/S590/lean/Spider1170.lean}{\texttt{Spider1170.lean}}.
+The following declarations are in the namespace \texttt{Spider1170}.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Declaration & Conclusion\\\midrule
+\texttt{positive} & Theorem~1, $e$-positivity of $S(590,576,3)$\\
+\texttt{classification} & Theorem~2, the exact list through order 1,170\\
+\texttt{counterexample} & Negation of Wang and Wang's proposed list\\
+\texttt{unique\_minimum} & Attainment, the lower bound and its equality case\\\bottomrule
+\end{tabular*}
+\end{center}
+
+With Lean 4.19.0, Lake, Python 3.9 or later and a C compiler,
+run the following command in the \texttt{lean} directory.
+\begin{quote}\small\ttfamily
+python3 replay.py -{}-cache -{}-jobs 2
+\end{quote}
+The last argument controls the number of concurrent batches.
+For a shorter check, add \texttt{-{}-group reduction}. That option
+proves the minimum-order exclusion and reduces positivity to three
+explicit finite conditions. The complete run also discharges those
+conditions and checks the final theorems.
+
+The finite evaluations use \texttt{native\_decide}, which trusts the
+Lean compiler through \texttt{Lean.ofReduceBool}. The final file prints
+the axioms of all four declarations and rejects dependencies outside
+this principle and Lean's standard logical axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 \paragraph{Research disclosure.}
 C. T. Terrapin directed the project and chose the target spider.
-ChatGPT developed the mathematical arguments, generated and ran
-the verification code, and drafted the manuscript. The proof is
-computer-assisted and has not been formalized in a proof assistant.
-This preprint has not undergone independent peer review.
+OpenAI's ChatGPT and Codex developed the mathematical arguments,
+wrote and ran the verification code, formalized the proofs and
+drafted the manuscript. This preprint has not undergone independent
+peer review.
 
 \begin{thebibliography}{5}\small
 \bibitem{stan} R. P. Stanley. \emph{A symmetric function generalization of the chromatic polynomial of a graph.} Adv. Math. \textbf{111} (1995), 166--194. \href{https://doi.org/10.1006/aima.1995.1020}{doi:10.1006/aima.1995.1020}. Path series, Proposition 5.3.
